@@ -38,3 +38,20 @@ body{background:var(--paper);color:var(--ink)}
 .announcement-detail{display:flex;justify-content:space-between;border-top:1px solid #d6d4cb;padding:21px 0;font-size:17px;gap:15px}.announcement-detail span:last-child{color:#66635d}
 .announcement-action{background:#e9e8e1;border:1px solid #d9d7ce;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:18px;padding:19px;margin-top:20px}
 @media(max-width:800px){.reference-hero{height:640px;min-height:640px}.reference-hero-content{padding:20px 7%}.reference-hero h1{font-size:clamp(47px,10vw,68px);margin:15px auto 18px}.reference-hero p{font-size:clamp(20px,5vw,28px);margin-bottom:34px}.hero-btn{min-width:0;flex:1;max-width:230px;font-size:17px;padding:15px 12px}.reference-hero-buttons{gap:12px}.hero-play{width:45px;height:45px;bottom:22px;right:20px}.announcement-section{padding:45px 7% 35px}.announcement-card{border-radius:23px;padding:35px 9%}.announcement-meta{font-size:13px;gap:12px;flex-wrap:wrap}.announcement-card h2{font-size:clamp(32px,7.8vw,45px);margin:28px 0 18px}.announcement-card>p{font-size:18px;line-height:1.5;margin-bottom:70px}.announcement-detail{font-size:14px;padding:19px 0}.announcement-action{font-size:16px;padding:17px}}
+
+
+/* Aba brand: monochrome luminous horizon, light #f6f6f6 */
+:root{--paper:#f6f6f6;--ink:#161616;--line:#e0e0dc}
+body,.site-header{background:#f6f6f6}
+.wordmark{display:flex;align-items:center;width:62px;height:52px;letter-spacing:0}
+.brand-emblem{width:55px;height:36px;display:block;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 65% at 50% 105%,#666 0%,#b0b0b0 38%,#f5f5f5 58%,transparent 71%);filter:contrast(1.15)}
+.brand-emblem:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#f6f6f6 80%)}
+.reference-hero{background:#f6f6f6;color:#161616}
+.reference-hero-art{background:radial-gradient(ellipse 45% 17% at 50% 63%,#fafafa 0%,#d4d4d4 45%,#999 65%,transparent 98%),radial-gradient(ellipse 45% 27% at 50% 78%,#a5a5a5 0%,#dedede 48%,transparent 82%),#f6f6f6}
+.reference-hero-art:after{display:none}
+.reference-hero-content{text-shadow:none}
+.reference-hero h1,.reference-hero p,.hero-kicker{color:#171717}
+.hero-btn-light{background:#fff;border:1px solid #e1e1e1}.hero-btn-dark{background:#222;color:white}
+.hero-play{display:none}
+@media(min-width:801px){.reference-hero{min-height:650px}.reference-hero-art{inset:0 0 0 47%;background:radial-gradient(ellipse 61% 22% at 50% 53%,#fff 0%,#d0d0d0 50%,#969696 70%,transparent 99%),radial-gradient(ellipse 55% 39% at 50% 70%,#a2a2a2,#e8e8e8 70%,transparent 90%),#f6f6f6}.reference-hero{justify-content:flex-start;text-align:left}.reference-hero-content{width:54%;padding-left:6.5%}.reference-hero h1{font-size:clamp(55px,5.5vw,90px)}.reference-hero p{margin-left:0}.reference-hero-buttons{justify-content:flex-start}}
+@media(max-width:800px){.reference-hero{min-height:690px;height:75svh;align-items:flex-start}.reference-hero-content{padding-top:65px}.reference-hero-art{inset:0;background:radial-gradient(ellipse 48% 13% at 50% 79%,#fff 0%,#d6d6d6 48%,#888 70%,transparent 99%),radial-gradient(ellipse 55% 20% at 50% 89%,#b0b0b0,#ededed 73%,transparent 92%),#f6f6f6}.reference-hero h1{font-size:clamp(43px,10vw,65px)}.reference-hero p{font-size:20px}.reference-hero-buttons{justify-content:flex-start}}
