@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import "./globals.css";
+export const metadata: Metadata = { title: {default:"Aba — Make Imagination Physical",template:"%s — Aba"}, description:"Aba is a research and technology company building intelligent software, computing systems, and hardware.",metadataBase:new URL("https://abaxvi.com")};
+const links=[["Work","/work"],["Research","/research"],["About","/about"],["Careers","/careers"]];
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><header className="site-header"><Link href="/" className="logo" aria-label="Aba home">aba<span className="dot">.</span></Link><nav aria-label="Main navigation">{links.map(([name,path])=><Link href={path} key={path}>{name}</Link>)}</nav></header>{children}<footer><Link className="logo" href="/">aba<span className="dot">.</span></Link><span>Make Imagination Physical.</span><span>© {new Date().getFullYear()} Aba HQ, Inc.</span></footer></body></html>}
