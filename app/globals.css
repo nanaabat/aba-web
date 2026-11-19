@@ -244,25 +244,85 @@ body,.site-header{background:#f6f6f6}
   }
 }
 
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-bold-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .doud-stage {
-  min-height: clamp(460px, 49vw, 740px);
+  --doud-gutter: clamp(24px, 5vw, 80px);
+  --doud-chamfer: clamp(16px, 2.5vw, 36px);
+  --doud-accent: #c23a12;
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(430px, 45vw, 700px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(24px, 4vw, 64px);
-  padding: clamp(28px, 5vw, 80px);
-  overflow: hidden;
-  border: 1px solid #d9d9d5;
-  border-radius: 18px;
-  background: #fcfcfa;
+  justify-content: space-between;
+  gap: clamp(22px, 3.8vw, 58px);
+  padding: var(--doud-gutter) var(--doud-gutter) 0;
   color: #171717;
+}
+
+.doud-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fcfcfa;
+  clip-path: polygon(
+    var(--doud-chamfer) 0,
+    calc(100% - var(--doud-chamfer)) 0,
+    100% var(--doud-chamfer),
+    100% 100%,
+    0 100%,
+    0 var(--doud-chamfer)
+  );
 }
 
 .doud-stage-intro h2 {
   margin: 0;
-  font-size: clamp(32px, 4.4vw, 70px);
-  line-height: 1.02;
-  letter-spacing: -.06em;
+  font-family: "Chakra Petch", "DM Sans", sans-serif;
+  font-size: clamp(28px, 4.4vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.doud-stage-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.doud-stage-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .24em;
+}
+
+.doud-stage-roles {
+  display: inline-grid;
+  padding: .08em .04em;
+  margin: -.08em -.04em;
+  overflow: hidden;
+}
+
+.doud-stage-roles > span {
+  grid-area: 1 / 1;
+}
+
+.doud-stage-role {
+  opacity: 0;
+  color: var(--doud-accent);
 }
 
 .doud-stage-intro p {
@@ -274,48 +334,145 @@ body,.site-header{background:#f6f6f6}
 }
 
 .doud-stage-mark {
-  display: grid;
-  place-items: center;
-  container-type: inline-size;
-  background-image:
-    linear-gradient(to bottom, transparent calc(50% - .5px), #d8d8d1 calc(50% - .5px), #d8d8d1 calc(50% + .5px), transparent calc(50% + .5px)),
-    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #e2e2dd calc(25% - 1px) 25%);
-  border-block: 1px solid #d8d8d1;
+  display: block;
+  color: #292925;
 }
 
-.doud-stage-mark span {
-  font-size: 37cqi;
-  line-height: .85;
-  font-weight: 700;
-  letter-spacing: -.075em;
-  margin-inline-end: .075em;
-  padding-block: .035em .095em;
+.doud-stage-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.doud-stage-guides {
+  fill: none;
+  stroke: #cfcec7;
+  stroke-width: 1.25;
+}
+
+.doud-stage-letter {
+  fill: currentColor;
+  font: 700 196px "Chakra Petch", "DM Sans", sans-serif;
+  letter-spacing: -.06em;
+}
+
+.doud-stage-nodes {
+  fill: var(--doud-accent);
+  opacity: .6;
+}
+
+.doud-stage-mark:hover,
+.doud-stage-mark:focus-visible {
+  color: var(--doud-accent);
+}
+
+.doud-stage a:focus-visible {
+  outline: 2px solid var(--doud-accent);
+  outline-offset: 5px;
 }
 
 .doud-stage-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+  margin-inline: calc(-1 * var(--doud-gutter));
+  padding: clamp(18px, 2.5vw, 34px) var(--doud-gutter);
+  background: #191917;
+  clip-path: polygon(
+    var(--doud-chamfer) 0,
+    calc(100% - var(--doud-chamfer)) 0,
+    100% var(--doud-chamfer),
+    100% 100%,
+    0 100%,
+    0 var(--doud-chamfer)
+  );
 }
 
 .doud-stage-actions a {
-  padding: 11px 20px;
-  border: 1px solid #d7d7d1;
-  border-radius: 10px;
+  padding: 9px 17px;
+  border: 1px solid #686863;
+  border-radius: 8px;
   font-size: 16px;
-  color: #171717;
+  color: #fff;
+}
+
+.doud-stage-actions a:hover {
+  background: #383833;
 }
 
 .doud-stage-actions a:last-child {
-  border-color: #171717;
-  background: #171717;
-  color: #fff;
+  border-color: #fcfcfa;
+  background: #fcfcfa;
+  color: #171717;
+}
+
+.doud-stage-actions a:last-child:hover {
+  border-color: #f0e4df;
+  background: #f0e4df;
+}
+
+.doud-stage-actions a:focus-visible {
+  outline-color: #ff825a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doud-stage[data-entered="true"] .doud-stage-role {
+    animation: doud-role-pass 1.05s ease both;
+  }
+
+  .doud-stage[data-entered="true"] .doud-stage-role-final {
+    animation: doud-role-arrive .35s ease-out both;
+  }
+
+  .doud-stage[data-entered="true"] .doud-stage-guides line {
+    stroke-dasharray: 1;
+    animation: doud-guide-draw .85s ease-out both;
+  }
+
+  .doud-stage[data-entered="true"] .doud-stage-letter {
+    animation: doud-letter-reveal .85s ease-out both;
+  }
+
+  .doud-stage[data-entered="true"] .doud-stage-nodes {
+    animation: doud-nodes-appear .9s both;
+  }
+
+  .doud-stage-mark {
+    transition: color .2s ease-out;
+  }
+}
+
+@keyframes doud-role-pass {
+  0% { opacity: 0; transform: translateY(85%); }
+  20%, 82% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-70%); }
+}
+
+@keyframes doud-role-arrive {
+  from { opacity: 0; transform: translateY(85%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes doud-guide-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes doud-letter-reveal {
+  from { opacity: .25; clip-path: inset(100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes doud-nodes-appear {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: .6; }
 }
 
 @media (max-width: 800px) {
   .doud-stage {
-    min-height: clamp(380px, 110vw, 540px);
-    padding: clamp(20px, 7vw, 43px);
-    justify-content: space-between;
+    min-height: clamp(340px, 98vw, 510px);
+    --doud-gutter: clamp(20px, 7vw, 43px);
   }
 }

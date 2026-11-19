@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DoudShowcase } from "./doud-showcase";
 
 const products = [
   {
@@ -48,23 +49,7 @@ export default function Home() {
         </h1>
       </section>
 
-      <section className="aba-showcase" aria-labelledby="doud-showcase-heading">
-        <div className="doud-stage">
-          <div className="doud-stage-intro">
-            <h2 id="doud-showcase-heading">Your making buddy.</h2>
-            <p>An agentic computer for making things in the physical world.</p>
-          </div>
-
-          <div className="doud-stage-mark" aria-hidden="true">
-            <span>doud</span>
-          </div>
-
-          <div className="doud-stage-actions">
-            <Link href="/work">Read more</Link>
-            <a href="https://wedoudin.com">Try Doud</a>
-          </div>
-        </div>
-      </section>
+      <DoudShowcase />
 
       <section className="feature-stack home-products" aria-labelledby="home-products-heading">
         <h2 className="home-section-heading" id="home-products-heading">More products</h2>
