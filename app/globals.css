@@ -198,11 +198,74 @@
   white-space: nowrap;
 }
 
-.home-learn-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  list-style: none;
-  padding: 0;
+.home-learn-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.home-learn-heading .home-section-heading {
   margin: 0;
+  padding: 0;
+}
+
+.home-learn-swipe {
+  display: none;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.home-learn-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.home-learn-controls button {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+}
+
+.home-learn-controls button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.home-learn-controls button:not(:disabled):hover {
+  background: var(--control-hover);
+}
+
+.home-learn-grid {
+  --learn-gap: clamp(16px, 1.6vw, 25px);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--learn-gap)) / 4);
+  gap: var(--learn-gap);
+  list-style: none;
+  padding: 4px 0 16px;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.home-learn-grid > li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-learn-grid {
+    scroll-behavior: smooth;
+  }
 }
 
 .home-learn-tile {
@@ -244,6 +307,16 @@
   background-size: cover;
 }
 
+.home-learn-art--physical,
+.home-learn-art--interfaces,
+.home-learn-art--build-with-us {
+  background-image: url("/brand/aba-editorial.webp");
+}
+
+.home-learn-art--physical { background-position: right bottom; }
+.home-learn-art--interfaces { background-position: left top; }
+.home-learn-art--build-with-us { background-position: left bottom; }
+
 @media (max-width: 800px) {
   .home-products,
   .home-learn {
@@ -267,20 +340,15 @@
     min-height: 44px;
   }
 
-  .home-learn-grid {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: min(76%, 340px);
-    margin-inline: calc(-1 * var(--home-gutter));
-    padding: 4px var(--home-gutter) 16px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-padding-inline: var(--home-gutter);
-    scroll-snap-type: x mandatory;
+  .home-learn-swipe {
+    display: block;
   }
 
-  .home-learn-grid > li {
-    scroll-snap-align: start;
+  .home-learn-grid {
+    grid-auto-columns: min(76%, 340px);
+    margin-inline: calc(-1 * var(--home-gutter));
+    padding-inline: var(--home-gutter);
+    scroll-padding-inline: var(--home-gutter);
   }
 }
 

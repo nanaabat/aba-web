@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DoudShowcase } from "./doud-showcase";
+import { LearnMoreRail } from "./learn-more-rail";
 
 const products = [
   {
@@ -51,6 +52,27 @@ const learnLinks = [
     title: "Core views on design",
     description: "Why we believe physical AI must amplify human craft, and how we build for it.",
   },
+  {
+    href: "/research#physical-computing",
+    artwork: "physical",
+    category: "Research",
+    title: "Physical computing",
+    description: "Exploring how sensing, intelligence, and hardware come together in the built world.",
+  },
+  {
+    href: "/research#intelligent-interfaces",
+    artwork: "interfaces",
+    category: "Research",
+    title: "Intelligent interfaces",
+    description: "Designing interfaces that adapt to the work people are doing.",
+  },
+  {
+    href: "/careers",
+    artwork: "build-with-us",
+    category: "Careers",
+    title: "Build with us",
+    description: "Explore careers across research, design, and engineering at Aba.",
+  },
 ];
 
 export default function Home() {
@@ -84,21 +106,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-learn" aria-labelledby="learn-more-heading">
-        <h2 className="home-section-heading" id="learn-more-heading">Learn more</h2>
-        <ul className="home-learn-grid">
-          {learnLinks.map((link) => (
-            <li key={link.href}>
-              <Link className="home-learn-tile" href={link.href}>
-                <span className="home-card-category">{link.category}</span>
-                <div className={`home-learn-art home-learn-art--${link.artwork}`} aria-hidden="true" />
-                <h3>{link.title}</h3>
-                <p>{link.description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <LearnMoreRail>
+        {learnLinks.map((link) => (
+          <li key={link.href}>
+            <Link className="home-learn-tile" href={link.href}>
+              <span className="home-card-category">{link.category}</span>
+              <div className={`home-learn-art home-learn-art--${link.artwork}`} aria-hidden="true" />
+              <h3>{link.title}</h3>
+              <p>{link.description}</p>
+            </Link>
+          </li>
+        ))}
+      </LearnMoreRail>
     </main>
   );
 }
