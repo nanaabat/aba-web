@@ -199,3 +199,121 @@ body,.site-header{background:#f6f6f6}
     background-position: center calc(100% - 18px);
   }
 }
+
+/* Aba masthead and product showcase */
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(72px, 1fr) auto minmax(120px, 1fr);
+  gap: 24px;
+  max-width: 1800px;
+  margin-inline: auto;
+  height: 86px;
+}
+
+.site-header .desktop-nav {
+  gap: clamp(16px, 2.6vw, 42px);
+}
+
+.site-header .header-actions {
+  justify-self: end;
+}
+
+.aba-header-icon {
+  display: none;
+  width: 48px;
+  aspect-ratio: 2 / 1;
+  background: linear-gradient(to bottom, #4b4b47, #181817 75%);
+  mask: url("/brand/aba-horizon.webp") center / contain no-repeat luminance;
+}
+
+.aba-opening {
+  padding-block: clamp(40px, 5vw, 88px) clamp(32px, 4vw, 66px);
+}
+
+.aba-opening h1 {
+  font-size: clamp(32px, 3.4vw, 60px);
+  max-width: 31ch;
+  text-wrap: pretty;
+}
+
+.aba-showcase-visual {
+  justify-content: start;
+  height: auto;
+  min-height: clamp(460px, 45vw, 690px);
+  border-radius: 18px;
+  isolation: isolate;
+}
+
+.aba-horizon-visual {
+  inset: 0 0 0 35%;
+  background-size: 112% auto;
+  background-position: center 82%;
+}
+
+.aba-showcase-copy {
+  width: min(56%, 660px);
+  text-align: left;
+  padding: 56px 0 56px clamp(34px, 5vw, 86px);
+  transform: none;
+}
+
+.aba-showcase-copy p {
+  margin-inline: 0;
+  max-width: 34ch;
+}
+
+.aba-showcase-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.aba-showcase-actions a {
+  min-width: 0;
+  padding-inline: 23px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    grid-template-columns: minmax(44px, 1fr) auto;
+    height: 84px;
+    padding-inline: 7%;
+  }
+
+  .site-header .aba-wordmark {
+    display: none;
+  }
+
+  .aba-header-icon {
+    display: block;
+  }
+
+  .aba-opening h1 {
+    font-size: clamp(29px, 6.7vw, 48px);
+  }
+
+  .aba-showcase-visual {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aba-showcase-copy {
+    width: 100%;
+    padding: 32px 8% 0;
+  }
+
+  .aba-showcase-copy h2 {
+    font-size: clamp(37px, 8.8vw, 62px);
+  }
+
+  .aba-horizon-visual {
+    position: relative;
+    inset: auto;
+    order: 1;
+    aspect-ratio: 2.3;
+    background-size: 100% auto;
+    background-position: center;
+  }
+}
