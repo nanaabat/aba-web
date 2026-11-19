@@ -4,55 +4,89 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const doudUrl = "https://wedoudin.com/";
-const roles = ["engineer", "designer", "maker"];
+const roles = [
+  "engineer",
+  "architectural designer",
+  "industrial designer",
+  "machinist",
+  "making buddy",
+  "Everything",
+  "woodworker",
+  "electronics tech",
+  "fabricator",
+  "prototype shop",
+  "making buddy",
+  "Everything",
+  "product designer",
+  "builder",
+  "maker",
+  "you",
+  "making buddy",
+  "Everything",
+];
 const letters = ["d", "o", "u", "d"];
 const letterPositions = [70, 350, 630, 910];
 const guideRows = [28, 118, 214];
-const beatSeconds = 1.05;
+const roleBeatMs = 2400;
 
 export function DoudShowcase() {
-  const heading = useRef<HTMLHeadingElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [entered, setEntered] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [allowsMotion, setAllowsMotion] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const playing = allowsMotion && inView && !paused;
+  const role = allowsMotion && entered ? roles[roleIndex] : "making buddy.";
 
   useEffect(() => {
-    const element = heading.current;
-    if (!element || typeof IntersectionObserver === "undefined") return;
+    const preference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const updatePreference = () => setAllowsMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setEntered(true);
+      setInView(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setEntered(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
+      const visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+      setInView(visible);
+      if (visible) setEntered(true);
+    }, { threshold: 0.1 });
 
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!playing) return;
+
+    const timer = window.setInterval(() => {
+      setRoleIndex((index) => (index + 1) % roles.length);
+    }, roleBeatMs);
+
+    return () => window.clearInterval(timer);
+  }, [playing]);
+
   return (
     <section className="aba-showcase" aria-labelledby="doud-showcase-heading">
-      <div className="doud-stage" data-entered={entered}>
+      <div ref={stage} className="doud-stage" data-entered={entered} data-playing={playing}>
         <div className="doud-stage-intro">
-          <h2 id="doud-showcase-heading" ref={heading}>
+          <h2 id="doud-showcase-heading">
             <span className="doud-stage-sr-only">Your making buddy.</span>
             <span className="doud-stage-title" aria-hidden="true">
               Your{" "}
               <span className="doud-stage-roles">
-                {roles.map((role, index) => (
-                  <span
-                    key={role}
-                    className="doud-stage-role"
-                    style={{ animationDelay: `${index * beatSeconds}s` }}
-                  >
-                    {role}
-                  </span>
-                ))}
-                <span
-                  className="doud-stage-role-final"
-                  style={{ animationDelay: `${roles.length * beatSeconds}s` }}
-                >
-                  making buddy.
-                </span>
+                <span className="doud-stage-role-space">architectural designer</span>
+                <span key={role} className="doud-stage-role">{role}</span>
               </span>
             </span>
           </h2>
@@ -96,7 +130,16 @@ export function DoudShowcase() {
 
         <div className="doud-stage-actions">
           <Link href="/work">Read more</Link>
-          <a href={doudUrl}>Try Doud</a>
+          <a className="doud-stage-try" href={doudUrl}>Try Doud</a>
+          <button
+            type="button"
+            className="doud-stage-motion"
+            hidden={!allowsMotion}
+            aria-label={paused ? "Play role animation" : "Pause role animation"}
+            onClick={() => setPaused((value) => !value)}
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
         </div>
       </div>
     </section>

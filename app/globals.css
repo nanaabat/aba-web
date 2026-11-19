@@ -303,8 +303,8 @@ body,.site-header{background:#f6f6f6}
 }
 
 .doud-stage-title {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: baseline;
   column-gap: .24em;
 }
@@ -320,8 +320,11 @@ body,.site-header{background:#f6f6f6}
   grid-area: 1 / 1;
 }
 
-.doud-stage-role {
-  opacity: 0;
+.doud-stage-role-space {
+  visibility: hidden;
+}
+
+.doud-stage[data-entered="true"] .doud-stage-role {
   color: var(--doud-accent);
 }
 
@@ -389,7 +392,8 @@ body,.site-header{background:#f6f6f6}
   );
 }
 
-.doud-stage-actions a {
+.doud-stage-actions a,
+.doud-stage-motion {
   padding: 9px 17px;
   border: 1px solid #686863;
   border-radius: 8px;
@@ -397,31 +401,37 @@ body,.site-header{background:#f6f6f6}
   color: #fff;
 }
 
-.doud-stage-actions a:hover {
+.doud-stage-motion {
+  margin-inline-start: auto;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.doud-stage-actions a:hover,
+.doud-stage-motion:hover {
   background: #383833;
 }
 
-.doud-stage-actions a:last-child {
+.doud-stage-actions .doud-stage-try {
   border-color: #fcfcfa;
   background: #fcfcfa;
   color: #171717;
 }
 
-.doud-stage-actions a:last-child:hover {
+.doud-stage-actions .doud-stage-try:hover {
   border-color: #f0e4df;
   background: #f0e4df;
 }
 
-.doud-stage-actions a:focus-visible {
-  outline-color: #ff825a;
+.doud-stage-actions a:focus-visible,
+.doud-stage-motion:focus-visible {
+  outline: 2px solid #ff825a;
+  outline-offset: 5px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .doud-stage[data-entered="true"] .doud-stage-role {
-    animation: doud-role-pass 1.05s ease both;
-  }
-
-  .doud-stage[data-entered="true"] .doud-stage-role-final {
+  .doud-stage[data-playing="true"] .doud-stage-role {
     animation: doud-role-arrive .35s ease-out both;
   }
 
@@ -441,12 +451,6 @@ body,.site-header{background:#f6f6f6}
   .doud-stage-mark {
     transition: color .2s ease-out;
   }
-}
-
-@keyframes doud-role-pass {
-  0% { opacity: 0; transform: translateY(85%); }
-  20%, 82% { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-70%); }
 }
 
 @keyframes doud-role-arrive {
@@ -474,5 +478,18 @@ body,.site-header{background:#f6f6f6}
   .doud-stage {
     min-height: clamp(340px, 98vw, 510px);
     --doud-gutter: clamp(20px, 7vw, 43px);
+  }
+}
+
+@media (max-width: 520px) {
+  .doud-stage-title {
+    grid-template-columns: 1fr;
+    row-gap: .08em;
+  }
+
+  .doud-stage-actions a,
+  .doud-stage-motion {
+    padding-inline: 11px;
+    font-size: 14px;
   }
 }
