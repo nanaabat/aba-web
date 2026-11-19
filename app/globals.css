@@ -115,19 +115,14 @@ body,.site-header{background:#f6f6f6}
   font-weight: 600;
 }
 
-.home-product-card h3,
-.home-learn-tile h3 {
+.home-product-card h3 {
   margin: 10px 0;
+  font-size: clamp(30px, 3vw, 49px);
   line-height: 1.12;
   letter-spacing: -.04em;
 }
 
-.home-product-card h3 {
-  font-size: clamp(30px, 3vw, 49px);
-}
-
-.home-product-description,
-.home-learn-tile p {
+.home-product-description {
   margin: 0;
   color: #3e4543;
   font-size: 16px;
@@ -183,11 +178,23 @@ body,.site-header{background:#f6f6f6}
 
 .home-learn-tile {
   display: block;
+  font-family: "DM Sans", Arial, sans-serif;
 }
 
 .home-learn-tile h3 {
-  margin-top: 15px;
-  font-size: clamp(21px, 2vw, 29px);
+  margin: 15px 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.home-learn-tile p {
+  margin: 0;
+  color: #565650;
+  font-size: .9375rem;
+  font-weight: 400;
+  line-height: 1.45;
 }
 
 .home-learn-art {
