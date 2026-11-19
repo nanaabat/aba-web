@@ -93,7 +93,7 @@ export default function Home() {
                     <div className="tile-circle small" />
                   </>
                 )}
-                {link.artwork === "company" && <span className="brand-emblem" />}
+                {link.artwork === "company" && <span className="aba-wordmark" />}
                 {link.artwork === "careers" && <span>Make what’s next.</span>}
               </div>
               <h3>{link.title}</h3>

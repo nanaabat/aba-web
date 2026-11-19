@@ -131,10 +131,9 @@ body,.site-header{background:#f6f6f6}
   border: 1px solid var(--line);
 }
 
-.home-learn-grid .brand-emblem {
-  width: 42%;
+.home-learn-grid .aba-wordmark {
+  width: 26%;
   height: auto;
-  aspect-ratio: 55 / 36;
 }
 
 .home-learn-grid .tile-circle {
@@ -164,5 +163,39 @@ body,.site-header{background:#f6f6f6}
 
   .home-learn-grid {
     gap: 40px;
+  }
+}
+
+.aba-wordmark {
+  display: block;
+  width: 38px;
+  aspect-ratio: 852 / 1067;
+  background: #1e1d18;
+  mask: url("/brand/aba-wordmark.svg") center / contain no-repeat;
+}
+
+.footer-mission .aba-wordmark {
+  width: clamp(46px, 6vw, 72px);
+  margin-bottom: 30px;
+  background: #f9f9ed;
+}
+
+.aba-horizon-visual {
+  background: url("/brand/aba-horizon.webp") center bottom / min(100%, 1200px) auto no-repeat;
+  opacity: .78;
+}
+
+.aba-showcase-copy {
+  text-shadow: 0 1px 12px #151515, 0 1px 3px #151515;
+}
+
+.aba-showcase-actions a {
+  text-shadow: none;
+}
+
+@media (max-width: 800px) {
+  .aba-horizon-visual {
+    background-size: max(100%, 440px) auto;
+    background-position: center calc(100% - 18px);
   }
 }
