@@ -21,4 +21,47 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
     </a>
     <MobileMenu />
   </div>
-</header>{children}<footer className="footer"><div className="footer-links"><details><summary>Research</summary><Link href="/research">Our research</Link><Link href="/work">Computational memory</Link></details><details><summary>Products</summary><a href="https://wedoudin.com">Doud ↗</a><a href="https://ooobrain.com">OOO ↗</a><a href="https://tryesi.com">Esi ↗</a></details><details><summary>Company</summary><Link href="/about">About Aba</Link><Link href="/careers">Careers</Link></details><details><summary>Explore</summary><Link href="/work">Our work</Link><Link href="/research">Research areas</Link></details></div><div className="footer-mission"><span className="aba-wordmark" aria-hidden="true"/><strong>Our mission</strong><p>We build intelligent technologies that help people turn imagination into physical reality.</p></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Aba HQ, Inc.</span><span>Make Imagination Physical.</span></div></footer></body></html>}
+</header>
+{children}
+<footer className="footer" id="site-footer">
+  <div className="footer-inner">
+    <div className="footer-brand">
+      <Link href="/" aria-label="Aba home">
+        <span className="aba-wordmark" aria-hidden="true" />
+      </Link>
+      <p>Make Imagination Physical.</p>
+    </div>
+
+    <nav className="footer-links" aria-label="Footer">
+      <details>
+        <summary>Research</summary>
+        <Link href="/research">Our research</Link>
+        <Link href="/work#ooo">Computational memory</Link>
+      </details>
+      <details>
+        <summary>Products</summary>
+        <a href="https://wedoudin.com">Doud</a>
+        <a href="https://ooobrain.com">OOO</a>
+        <a href="https://tryesi.com">Esi</a>
+      </details>
+      <details>
+        <summary>Company</summary>
+        <Link href="/about">About Aba</Link>
+        <Link href="/careers">Careers</Link>
+      </details>
+      <details>
+        <summary>Explore</summary>
+        <Link href="/work">Our work</Link>
+        <Link href="/research">Research areas</Link>
+      </details>
+    </nav>
+
+    <div className="footer-mission">
+      <h2>Our mission</h2>
+      <p>We build intelligent technologies that help people turn imagination into physical reality.</p>
+    </div>
+
+    <small className="footer-bottom">© {new Date().getFullYear()} Aba HQ, Inc.</small>
+  </div>
+</footer>
+</body></html>}
