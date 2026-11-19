@@ -391,7 +391,6 @@
 .doud-stage {
   --doud-gutter: clamp(24px, 5vw, 80px);
   --doud-chamfer: clamp(16px, 2.5vw, 36px);
-  --doud-accent: var(--accent);
   position: relative;
   isolation: isolate;
   min-height: clamp(430px, 45vw, 700px);
@@ -400,7 +399,8 @@
   justify-content: space-between;
   gap: clamp(22px, 3.8vw, 58px);
   padding: var(--doud-gutter) var(--doud-gutter) 0;
-  color: var(--ink);
+  color: #000;
+  color-scheme: light;
 }
 
 .doud-stage::before {
@@ -408,7 +408,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--surface);
+  background: #fff;
   clip-path: polygon(
     var(--doud-chamfer) 0,
     calc(100% - var(--doud-chamfer)) 0,
@@ -465,12 +465,12 @@
   max-width: 40ch;
   font-size: clamp(16px, 1.35vw, 22px);
   line-height: 1.4;
-  color: var(--muted);
+  color: #4a4a4a;
 }
 
 .doud-stage-mark {
   display: block;
-  color: var(--ink);
+  color: #000;
 }
 
 .doud-stage-mark svg {
@@ -481,7 +481,7 @@
 
 .doud-stage-guides {
   fill: none;
-  stroke: #777061;
+  stroke: #b5b5b5;
   stroke-width: 1.25;
 }
 
@@ -492,17 +492,17 @@
 }
 
 .doud-stage-nodes {
-  fill: var(--doud-accent);
+  fill: #555;
   opacity: .6;
 }
 
 .doud-stage-mark:hover,
 .doud-stage-mark:focus-visible {
-  color: var(--doud-accent);
+  color: #404040;
 }
 
 .doud-stage a:focus-visible {
-  outline: 2px solid var(--doud-accent);
+  outline: 2px solid #000;
   outline-offset: 5px;
 }
 
@@ -513,7 +513,8 @@
   gap: 10px;
   margin-inline: calc(-1 * var(--doud-gutter));
   padding: clamp(18px, 2.5vw, 34px) var(--doud-gutter);
-  background: #171612;
+  background: #000;
+  color-scheme: dark;
   clip-path: polygon(
     var(--doud-chamfer) 0,
     calc(100% - var(--doud-chamfer)) 0,
@@ -527,7 +528,7 @@
 .doud-stage-actions a,
 .doud-stage-motion {
   padding: 9px 17px;
-  border: 1px solid var(--control-border);
+  border: 1px solid #777;
   border-radius: 8px;
   font-size: 16px;
   color: #fff;
@@ -542,23 +543,23 @@
 
 .doud-stage-actions a:hover,
 .doud-stage-motion:hover {
-  background: var(--control-hover);
+  background: #282828;
 }
 
 .doud-stage-actions .doud-stage-try {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border-color: #000;
+  background: #fff;
+  color: #000;
 }
 
 .doud-stage-actions .doud-stage-try:hover {
-  border-color: #f0e4df;
-  background: #f0e4df;
+  border-color: #e5e5e5;
+  background: #e5e5e5;
 }
 
 .doud-stage-actions a:focus-visible,
 .doud-stage-motion:focus-visible {
-  outline: 2px solid #ff825a;
+  outline: 2px solid #fff;
   outline-offset: 5px;
 }
 
