@@ -104,16 +104,8 @@ body,.site-header{background:#f6f6f6}
   inset: 0;
   z-index: -1;
   content: "";
-  background: #e9eeed;
+  background: #f2f1ea;
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
-}
-
-.home-product-card:nth-child(2)::before {
-  background: #eeeae5;
-}
-
-.home-product-card:nth-child(3)::before {
-  background: #ebedf0;
 }
 
 .home-card-category {
@@ -151,13 +143,14 @@ body,.site-header{background:#f6f6f6}
 
 .home-product-links > a {
   padding: 12px 0;
-  border-top: 1px solid #aeb9b6;
+  border-top: 1px solid #d3d0c4;
   font-weight: 600;
 }
 
 .home-product-links > a:last-child {
-  border: 1px solid #454f4c;
+  border: 1px solid #d9d6cb;
   border-radius: 7px;
+  background: #e8e6dc;
   text-align: center;
 }
 
@@ -199,15 +192,16 @@ body,.site-header{background:#f6f6f6}
 
 .home-learn-art {
   margin-top: 12px;
-  aspect-ratio: 1;
-  background: #d7dfdd url("/brand/aba-editorial.webp") no-repeat;
+  aspect-ratio: 4 / 5;
+  background: #ece7dc url("/brand/aba-print-editorial.webp") no-repeat;
   background-size: 200% 200%;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
 }
 
+.home-learn-art--research { background-position: left bottom; }
 .home-learn-art--company { background-position: right top; }
-.home-learn-art--careers { background-position: left bottom; }
-.home-learn-art--products { background-position: right bottom; }
+.home-learn-art--careers { background-position: right bottom; }
+.home-learn-art--products { background-position: left top; }
 
 @media (max-width: 800px) {
   .home-products,
