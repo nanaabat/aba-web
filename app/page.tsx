@@ -3,16 +3,16 @@ import { DoudShowcase } from "./doud-showcase";
 
 const products = [
   {
-    name: "Doud",
-    category: "Agentic computer",
-    description: "A making buddy that works with the tools you already use to design and build physical things.",
-    url: "https://wedoudin.com",
-  },
-  {
     name: "OOO",
     category: "Computational memory",
     description: "Persistent, verifiable memory for everything you create, across software tools, AI tools, and autonomous agents.",
     url: "https://ooobrain.com",
+  },
+  {
+    name: "Doud",
+    category: "Agentic computer",
+    description: "A making buddy that works with the tools you already use to design and build physical things.",
+    url: "https://wedoudin.com",
   },
   {
     name: "Esi",
@@ -66,16 +66,16 @@ export default function Home() {
       <DoudShowcase />
 
       <section className="home-products" aria-labelledby="home-products-heading">
-        <h2 className="home-section-heading" id="home-products-heading">Products</h2>
+        <h2 className="home-sr-only" id="home-products-heading">Aba technologies</h2>
         <div className="home-product-grid">
           {products.map((product) => (
             <article className="home-product-card" key={product.name}>
-              <p className="home-card-category">{product.category}</p>
-              <h3>{product.name}</h3>
+              <p className="home-card-category">{product.name}</p>
+              <h3>{product.category}</h3>
               <p className="home-product-description">{product.description}</p>
               <div className="home-product-links">
                 <Link href={`/work#${product.name.toLowerCase()}`}>
-                  Product overview<span className="home-sr-only"> for {product.name}</span>
+                  Overview<span className="home-sr-only"> of {product.name}</span>
                 </Link>
                 <a href={product.url}>Visit {product.name}</a>
               </div>
