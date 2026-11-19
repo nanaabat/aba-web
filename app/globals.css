@@ -274,7 +274,7 @@ body,.site-header{background:#f6f6f6}
 .aba-wordmark {
   display: block;
   width: 64px;
-  aspect-ratio: 91 / 30;
+  aspect-ratio: 78 / 30;
   background: currentColor;
   mask: url("/brand/aba-wordmark.svg") center / contain no-repeat;
 }
