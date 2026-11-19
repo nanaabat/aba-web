@@ -238,7 +238,11 @@
 .home-learn-art--research { background-position: left bottom; }
 .home-learn-art--company { background-position: right top; }
 .home-learn-art--careers { background-position: right bottom; }
-.home-learn-art--products { background-position: left top; }
+.home-learn-art--camera {
+  background-image: url("/brand/aba-camera-editorial.webp");
+  background-position: center;
+  background-size: cover;
+}
 
 @media (max-width: 800px) {
   .home-products,

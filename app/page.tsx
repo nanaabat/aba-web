@@ -32,7 +32,7 @@ const learnLinks = [
   },
   {
     href: "/work#doud",
-    artwork: "products",
+    artwork: "camera",
     category: "Product",
     title: "Doud",
     description: "Version control and spatial intelligence embedded directly into CAD workflows.",
