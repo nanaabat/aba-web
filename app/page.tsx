@@ -24,32 +24,32 @@ const products = [
 
 const learnLinks = [
   {
-    href: "/research",
+    href: "/work#ooo",
     artwork: "research",
-    category: "Research",
-    title: "Research at Aba",
-    description: "Exploring intelligence, memory, interfaces, and the physical world.",
+    category: "Infrastructure",
+    title: "The OOO Engine",
+    description: "Our foundational memory infrastructure for tracking cross-tool design intent.",
+  },
+  {
+    href: "/work#doud",
+    artwork: "products",
+    category: "Product",
+    title: "Doud",
+    description: "Version control and spatial intelligence embedded directly into CAD workflows.",
   },
   {
     href: "/about",
-    artwork: "company",
-    category: "Company",
-    title: "About Aba",
-    description: "Our work, our curiosity, and why we build.",
-  },
-  {
-    href: "/careers",
     artwork: "careers",
-    category: "Careers",
-    title: "Build with us",
-    description: "Come work across the boundaries of computing, design, and engineering.",
+    category: "Our commitment",
+    title: "Human-first creation",
+    description: "Our commitment to keeping human judgment at the center of physical design.",
   },
   {
-    href: "/work",
-    artwork: "products",
-    category: "Products",
-    title: "Our work",
-    description: "Meet the products and systems that help bring ideas into the physical world.",
+    href: "/research",
+    artwork: "company",
+    category: "Design",
+    title: "Core views on design",
+    description: "Why we believe physical AI must amplify human craft, and how we build for it.",
   },
 ];
 
