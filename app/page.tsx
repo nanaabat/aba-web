@@ -44,7 +44,7 @@ export default function Home() {
       <section className="aba-opening">
         <h1>
           <strong>Physical AI research and products that bring imagination into the physical world.</strong>{" "}
-          <span>We build intelligent software, computing systems, and hardware that help people turn ideas into things they can make, use, and experience.</span>
+          <span>AI will transform how we build and shape the world around us. Aba is a company dedicated to putting the power of physical creation into human hands.</span>
         </h1>
       </section>
 
