@@ -168,9 +168,9 @@ body,.site-header{background:#f6f6f6}
 
 .aba-wordmark {
   display: block;
-  width: 38px;
-  aspect-ratio: 852 / 1067;
-  background: #1e1d18;
+  width: 64px;
+  aspect-ratio: 91 / 30;
+  background: currentColor;
   mask: url("/brand/aba-wordmark.svg") center / contain no-repeat;
 }
 
@@ -180,38 +180,49 @@ body,.site-header{background:#f6f6f6}
   background: #f9f9ed;
 }
 
-
-
-
-
-
-
-
-
 /* Aba masthead */
 .site-header {
   display: grid;
-  grid-template-columns: minmax(72px, 1fr) auto minmax(120px, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 24px;
   max-width: 1800px;
   margin-inline: auto;
-  height: 86px;
+  height: 76px;
+  border-bottom: 1px solid var(--line);
 }
 
 .site-header .desktop-nav {
-  gap: clamp(16px, 2.6vw, 42px);
+  gap: clamp(18px, 2.2vw, 35px);
+}
+
+.site-header .desktop-nav a {
+  padding-block: 8px;
+}
+
+.site-header .desktop-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.site-header .wordmark {
+  width: auto;
+  justify-content: center;
 }
 
 .site-header .header-actions {
   justify-self: end;
+  gap: clamp(16px, 2.2vw, 35px);
 }
 
-.aba-header-icon {
-  display: none;
-  width: 48px;
-  aspect-ratio: 2 / 1;
-  background: linear-gradient(to bottom, #4b4b47, #181817 75%);
-  mask: url("/brand/aba-horizon.webp") center / contain no-repeat luminance;
+.site-header .try-doud {
+  background: #171717;
+  border-color: #171717;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.site-header .try-doud:hover {
+  background: #373737;
 }
 
 .aba-opening {
@@ -231,12 +242,16 @@ body,.site-header{background:#f6f6f6}
     padding-inline: 7%;
   }
 
-  .site-header .aba-wordmark {
-    display: none;
+  .site-header .header-actions {
+    gap: 12px;
   }
 
-  .aba-header-icon {
-    display: block;
+  .site-header .wordmark {
+    justify-self: start;
+  }
+
+  .site-header .aba-wordmark {
+    width: 53px;
   }
 
   .aba-opening h1 {
