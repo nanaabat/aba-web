@@ -324,10 +324,6 @@ body,.site-header{background:#f6f6f6}
   visibility: hidden;
 }
 
-.doud-stage[data-entered="true"] .doud-stage-role {
-  color: var(--doud-accent);
-}
-
 .doud-stage-intro p {
   margin: 12px 0 0;
   max-width: 40ch;
