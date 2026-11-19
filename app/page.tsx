@@ -1,3 +1,107 @@
 import Link from "next/link";
-const products=[{name:"Doud",tag:"Product / Agentic computer",description:"Your making buddy. An agentic computer and living interface that helps you imagine, design, and make things using the tools you already love.",url:"https://wedoudin.com",action:"Try Doud"},{name:"OOO",tag:"Infrastructure / Computational memory",description:"Persistent, verifiable memory for everything you create, across software tools, AI tools, and autonomous agents.",url:"https://ooobrain.com",action:"Explore OOO"},{name:"Esi",tag:"Platform / Physical creation",description:"A connected environment for the work, collaboration, and history of physical creation.",url:"https://tryesi.com",action:"Explore Esi"}];
-export default function Home(){return <main className="aba-home"><section className="aba-opening"><h1><strong>Physical AI research and products that bring imagination into the physical world.</strong> <span>We build intelligent software, computing systems, and hardware that help people turn ideas into things they can make, use, and experience.</span></h1></section><section className="aba-showcase"><div className="aba-showcase-visual"><div className="aba-horizon-visual" aria-hidden="true"/><div className="aba-showcase-copy"><span className="aba-showcase-label">INTRODUCING DOUD</span><h2>Imagine it.<br/>Make it with Doud.</h2><p>Your making buddy for the physical world. An agentic computer and adaptive interface that helps you bring ideas to life.</p><div className="aba-showcase-actions"><Link href="/work">Read more</Link><a href="https://wedoudin.com">Try Doud</a></div></div></div></section><section className="announcement-section"><article className="announcement-card"><div className="announcement-meta"><span className="meta-pill">···</span><span>Products</span><span>Doud</span></div><h2>Meet Doud.<br/>Your making buddy.</h2><p>An agentic computer and adaptive interface for physical creation. Work across your existing tools and bring ideas into the physical world.</p><div className="announcement-bottom"><div className="announcement-detail"><span>Product details</span><span>Doud ↗</span></div><a href="https://wedoudin.com" className="announcement-action">Try Doud <span>→</span></a></div></article></section><section className="feature-stack" aria-label="Our products"><article className="feature-card feature-primary"><div className="feature-art"><div className="art-orbit art-orbit-one"/><div className="art-orbit art-orbit-two"/><div className="art-core">doud<span>✳</span></div><span className="art-note">YOUR MAKING BUDDY</span></div><div className="feature-content"><div className="feature-meta"><span className="meta-pill">01</span><span>Products</span><span>Doud</span></div><h2>Meet Doud.</h2><p>An agentic computer and adaptive interface for making things. Imagine it, design it, and make it with Doud.</p><div className="feature-bottom"><div className="feature-detail"><span>What it does</span><span>Works across your tools ↗</span></div><a href="https://wedoudin.com" className="feature-button">Try Doud <span>→</span></a></div></div></article>{products.slice(1).map((p,i)=><article className="feature-card" key={p.name}><div className="feature-content"><div className="feature-meta"><span className="meta-pill">0{i+2}</span><span>{p.tag}</span></div><h2>{p.name === "OOO"?"Memory for making.":"Creation, connected."}</h2><p>{p.description}</p><div className="feature-bottom"><div className="feature-detail"><span>Learn more</span><span>{p.name} ↗</span></div><a className="feature-button" href={p.url} target="_blank" rel="noopener noreferrer">{p.action} <span>→</span></a></div></div></article>)}</section><section className="learn-more"><div className="learn-heading">Learn more</div><div className="learn-track"><Link className="learn-tile" href="/research"><div className="learn-label"><span className="meta-pill">···</span> Research</div><div className="tile-art tile-research"><div className="tile-circle"/><div className="tile-circle small"/></div><h3>Research at Aba</h3><p>Exploring intelligence, memory, interfaces, and the physical world.</p></Link><Link className="learn-tile" href="/about"><div className="learn-label"><span className="meta-pill">···</span> Company</div><div className="tile-art tile-company"><span>aba✳</span></div><h3>About Aba</h3><p>Our work, our curiosity, and why we build.</p></Link><Link className="learn-tile" href="/careers"><div className="learn-label"><span className="meta-pill">···</span> Careers</div><div className="tile-art tile-careers"><span>Make what's next.</span></div><h3>Build with us</h3><p>Come work across the boundaries of computing, design, and engineering.</p></Link></div></section></main>}
+
+const products = [
+  {
+    name: "OOO",
+    category: "Computational memory",
+    title: "Memory for making.",
+    description: "Persistent, verifiable memory for everything you create, across software tools, AI tools, and autonomous agents.",
+    url: "https://ooobrain.com",
+  },
+  {
+    name: "Esi",
+    category: "Physical creation",
+    title: "Creation, connected.",
+    description: "A connected environment for the work, collaboration, and history of physical creation.",
+    url: "https://tryesi.com",
+  },
+];
+
+const learnLinks = [
+  {
+    href: "/research",
+    artwork: "research",
+    title: "Research at Aba",
+    description: "Exploring intelligence, memory, interfaces, and the physical world.",
+  },
+  {
+    href: "/about",
+    artwork: "company",
+    title: "About Aba",
+    description: "Our work, our curiosity, and why we build.",
+  },
+  {
+    href: "/careers",
+    artwork: "careers",
+    title: "Build with us",
+    description: "Come work across the boundaries of computing, design, and engineering.",
+  },
+];
+
+export default function Home() {
+  return (
+    <main className="aba-home">
+      <section className="aba-opening">
+        <h1>
+          <strong>Physical AI research and products that bring imagination into the physical world.</strong>{" "}
+          <span>We build intelligent software, computing systems, and hardware that help people turn ideas into things they can make, use, and experience.</span>
+        </h1>
+      </section>
+
+      <section className="aba-showcase">
+        <div className="aba-showcase-visual">
+          <div className="aba-horizon-visual" aria-hidden="true" />
+          <div className="aba-showcase-copy">
+            <span className="aba-showcase-label">INTRODUCING DOUD</span>
+            <h2>Imagine it.<br />Make it with Doud.</h2>
+            <p>Your making buddy for the physical world. An agentic computer and adaptive interface that helps you bring ideas to life.</p>
+            <div className="aba-showcase-actions">
+              <Link href="/work">Read more</Link>
+              <a href="https://wedoudin.com">Try Doud</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="feature-stack home-products" aria-labelledby="home-products-heading">
+        <h2 className="home-section-heading" id="home-products-heading">More products</h2>
+        <div className="home-product-grid">
+          {products.map((product) => (
+            <article className="feature-card" key={product.name}>
+              <div className="feature-content">
+                <p className="home-product-category">{product.name} · {product.category}</p>
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+                <a className="feature-button" href={product.url} target="_blank" rel="noopener noreferrer">
+                  Explore {product.name}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="learn-more" aria-labelledby="learn-more-heading">
+        <h2 className="home-section-heading" id="learn-more-heading">Learn more</h2>
+        <div className="home-learn-grid">
+          {learnLinks.map((link) => (
+            <Link className="learn-tile" href={link.href} key={link.href}>
+              <div className={`tile-art tile-${link.artwork}`} aria-hidden="true">
+                {link.artwork === "research" && (
+                  <>
+                    <div className="tile-circle" />
+                    <div className="tile-circle small" />
+                  </>
+                )}
+                {link.artwork === "company" && <span className="brand-emblem" />}
+                {link.artwork === "careers" && <span>Make what’s next.</span>}
+              </div>
+              <h3>{link.title}</h3>
+              <p>{link.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
