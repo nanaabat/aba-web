@@ -4,7 +4,7 @@ import { MobileMenu } from "./mobile-menu";
 import { SiteFooter } from "./site-footer";
 import "./globals.css";
 export const metadata:Metadata={title:{default:"Aba — Make Imagination Physical",template:"%s | Aba"},description:"Physical AI research and products that bring imagination into the physical world.",metadataBase:new URL("https://abaxvi.com")};
-export const viewport: Viewport = { themeColor: "#1e1d19", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><header className="site-header">
   <nav className="desktop-nav" aria-label="Research and products">
     <Link href="/research">Research</Link>
