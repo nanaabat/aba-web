@@ -308,14 +308,17 @@
 }
 
 .home-learn-art--physical,
-.home-learn-art--interfaces,
-.home-learn-art--build-with-us {
+.home-learn-art--interfaces {
   background-image: url("/brand/aba-editorial.webp");
 }
 
 .home-learn-art--physical { background-position: right bottom; }
 .home-learn-art--interfaces { background-position: left top; }
-.home-learn-art--build-with-us { background-position: left bottom; }
+.home-learn-art--build-with-us {
+  background-image: url("/brand/aba-cattle-editorial.webp");
+  background-position: center;
+  background-size: cover;
+}
 
 @media (max-width: 800px) {
   .home-products,
