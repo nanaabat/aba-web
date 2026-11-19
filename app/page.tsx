@@ -48,17 +48,20 @@ export default function Home() {
         </h1>
       </section>
 
-      <section className="aba-showcase">
-        <div className="aba-showcase-visual">
-          <div className="aba-horizon-visual" aria-hidden="true" />
-          <div className="aba-showcase-copy">
-            <span className="aba-showcase-label">INTRODUCING DOUD</span>
-            <h2>Imagine it.<br />Make it with Doud.</h2>
-            <p>Your making buddy for the physical world. An agentic computer and adaptive interface that helps you bring ideas to life.</p>
-            <div className="aba-showcase-actions">
-              <Link href="/work">Read more</Link>
-              <a href="https://wedoudin.com">Try Doud</a>
-            </div>
+      <section className="aba-showcase" aria-labelledby="doud-showcase-heading">
+        <div className="doud-stage">
+          <div className="doud-stage-intro">
+            <h2 id="doud-showcase-heading">Your making buddy.</h2>
+            <p>An agentic computer for making things in the physical world.</p>
+          </div>
+
+          <div className="doud-stage-mark" aria-hidden="true">
+            <span>doud</span>
+          </div>
+
+          <div className="doud-stage-actions">
+            <Link href="/work">Read more</Link>
+            <a href="https://wedoudin.com">Try Doud</a>
           </div>
         </div>
       </section>

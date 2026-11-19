@@ -49,9 +49,9 @@ body,.site-header{background:#f6f6f6}
 @media(max-width:800px){.reference-hero{min-height:690px;height:75svh;align-items:flex-start}.reference-hero-content{padding-top:65px}.reference-hero-art{inset:0;background:radial-gradient(ellipse 48% 13% at 50% 79%,#fff 0%,#d6d6d6 48%,#888 70%,transparent 99%),radial-gradient(ellipse 55% 20% at 50% 89%,#b0b0b0,#ededed 73%,transparent 92%),#f6f6f6}.reference-hero h1{font-size:clamp(43px,10vw,65px)}.reference-hero p{font-size:20px}.reference-hero-buttons{justify-content:flex-start}}
 
 
-/* Aba first fold — screenshot-matched structure, not full-screen hero */
-.aba-home{max-width:none}.aba-opening{max-width:1800px;margin:auto;padding:58px 6.5% 48px}.aba-opening h1{font-size:clamp(37px,3.1vw,58px);line-height:1.15;letter-spacing:-.045em;font-weight:400;margin:0;max-width:1580px}.aba-opening strong{font-family:'DM Sans',Arial,sans-serif;font-weight:700;letter-spacing:-.05em}.aba-opening h1 span{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.047em}.aba-showcase{padding:0 6.5%;max-width:1800px;margin:auto}.aba-showcase-visual{height:min(65vw,760px);min-height:570px;position:relative;overflow:hidden;border-radius:6px;background:#151515;color:white;display:flex;align-items:center;justify-content:center}.aba-horizon-visual{position:absolute;inset:0;background:radial-gradient(ellipse 41% 12% at 50% 73%,#f5f5f5 0%,#c8c8c8 35%,#858585 60%,transparent 99%),radial-gradient(ellipse 50% 21% at 50% 89%,#777 0%,#292929 65%,transparent 96%),#151515}.aba-showcase-copy{position:relative;z-index:1;text-align:center;max-width:900px;padding:35px 8%;transform:translateY(-8%)}.aba-showcase-label{font-size:12px;letter-spacing:.16em}.aba-showcase-copy h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(53px,6vw,95px);line-height:1.02;letter-spacing:-.055em;font-weight:400;margin:28px 0 30px}.aba-showcase-copy p{font-size:clamp(18px,1.7vw,26px);line-height:1.4;max-width:590px;margin:0 auto 28px}.aba-showcase-actions{display:flex;justify-content:center;gap:14px}.aba-showcase-actions a{padding:14px 32px;min-width:165px;border-radius:12px;background:#f6f6f6;color:#171717;font-size:16px}.aba-showcase-actions a:last-child{background:#303030;color:#fff;border:1px solid #ffffff33}
-@media(max-width:800px){.aba-opening{padding:65px 7% 45px}.aba-opening h1{font-size:clamp(35px,6.9vw,55px);line-height:1.2}.aba-showcase{padding:0 7%}.aba-showcase-visual{height:690px;min-height:690px;border-radius:6px}.aba-horizon-visual{background:radial-gradient(ellipse 62% 10% at 50% 77%,#fafafa 0%,#bdbdbd 44%,#555 68%,transparent 99%),radial-gradient(ellipse 75% 18% at 50% 90%,#686868 0%,#242424 65%,transparent 98%),#151515}.aba-showcase-copy{padding:35px 7%;transform:translateY(-13%)}.aba-showcase-copy h2{font-size:clamp(44px,9vw,67px)}.aba-showcase-copy p{font-size:18px}.aba-showcase-actions a{min-width:0;flex:1;padding:14px 10px}}
+/* Aba homepage opening */
+.aba-home{max-width:none}.aba-opening{max-width:1800px;margin:auto;padding:58px 6.5% 48px}.aba-opening h1{font-size:clamp(37px,3.1vw,58px);line-height:1.15;letter-spacing:-.045em;font-weight:400;margin:0;max-width:1580px}.aba-opening strong{font-family:'DM Sans',Arial,sans-serif;font-weight:700;letter-spacing:-.05em}.aba-opening h1 span{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.047em}.aba-showcase{padding:0 6.5%;max-width:1800px;margin:auto}
+@media(max-width:800px){.aba-opening{padding:65px 7% 45px}.aba-opening h1{font-size:clamp(35px,6.9vw,55px);line-height:1.2}.aba-showcase{padding:0 7%}}
 
 .home-products {
   padding-top: clamp(48px, 7vw, 112px);
@@ -180,27 +180,15 @@ body,.site-header{background:#f6f6f6}
   background: #f9f9ed;
 }
 
-.aba-horizon-visual {
-  background: url("/brand/aba-horizon.webp") center bottom / min(100%, 1200px) auto no-repeat;
-  opacity: .78;
-}
 
-.aba-showcase-copy {
-  text-shadow: 0 1px 12px #151515, 0 1px 3px #151515;
-}
 
-.aba-showcase-actions a {
-  text-shadow: none;
-}
 
-@media (max-width: 800px) {
-  .aba-horizon-visual {
-    background-size: max(100%, 440px) auto;
-    background-position: center calc(100% - 18px);
-  }
-}
 
-/* Aba masthead and product showcase */
+
+
+
+
+/* Aba masthead */
 .site-header {
   display: grid;
   grid-template-columns: minmax(72px, 1fr) auto minmax(120px, 1fr);
@@ -232,45 +220,8 @@ body,.site-header{background:#f6f6f6}
 
 .aba-opening h1 {
   font-size: clamp(32px, 3.4vw, 60px);
-  max-width: 31ch;
+  max-width: 39ch;
   text-wrap: pretty;
-}
-
-.aba-showcase-visual {
-  justify-content: start;
-  height: auto;
-  min-height: clamp(460px, 45vw, 690px);
-  border-radius: 18px;
-  isolation: isolate;
-}
-
-.aba-horizon-visual {
-  inset: 0 0 0 35%;
-  background-size: 112% auto;
-  background-position: center 82%;
-}
-
-.aba-showcase-copy {
-  width: min(56%, 660px);
-  text-align: left;
-  padding: 56px 0 56px clamp(34px, 5vw, 86px);
-  transform: none;
-}
-
-.aba-showcase-copy p {
-  margin-inline: 0;
-  max-width: 34ch;
-}
-
-.aba-showcase-actions {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-}
-
-.aba-showcase-actions a {
-  min-width: 0;
-  padding-inline: 23px;
-  text-align: center;
 }
 
 @media (max-width: 800px) {
@@ -291,29 +242,80 @@ body,.site-header{background:#f6f6f6}
   .aba-opening h1 {
     font-size: clamp(29px, 6.7vw, 48px);
   }
+}
 
-  .aba-showcase-visual {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
+.doud-stage {
+  min-height: clamp(460px, 49vw, 740px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(28px, 5vw, 80px);
+  overflow: hidden;
+  border: 1px solid #d9d9d5;
+  border-radius: 18px;
+  background: #fcfcfa;
+  color: #171717;
+}
 
-  .aba-showcase-copy {
-    width: 100%;
-    padding: 32px 8% 0;
-  }
+.doud-stage-intro h2 {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 70px);
+  line-height: 1.02;
+  letter-spacing: -.06em;
+}
 
-  .aba-showcase-copy h2 {
-    font-size: clamp(37px, 8.8vw, 62px);
-  }
+.doud-stage-intro p {
+  margin: 12px 0 0;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1.4;
+  color: #52524e;
+}
 
-  .aba-horizon-visual {
-    position: relative;
-    inset: auto;
-    order: 1;
-    aspect-ratio: 2.3;
-    background-size: 100% auto;
-    background-position: center;
+.doud-stage-mark {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background-image:
+    linear-gradient(to bottom, transparent calc(50% - .5px), #d8d8d1 calc(50% - .5px), #d8d8d1 calc(50% + .5px), transparent calc(50% + .5px)),
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #e2e2dd calc(25% - 1px) 25%);
+  border-block: 1px solid #d8d8d1;
+}
+
+.doud-stage-mark span {
+  font-size: 37cqi;
+  line-height: .85;
+  font-weight: 700;
+  letter-spacing: -.075em;
+  margin-inline-end: .075em;
+  padding-block: .035em .095em;
+}
+
+.doud-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.doud-stage-actions a {
+  padding: 11px 20px;
+  border: 1px solid #d7d7d1;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #171717;
+}
+
+.doud-stage-actions a:last-child {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .doud-stage {
+    min-height: clamp(380px, 110vw, 540px);
+    padding: clamp(20px, 7vw, 43px);
+    justify-content: space-between;
   }
 }
