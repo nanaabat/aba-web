@@ -20,7 +20,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
           <p className="eyebrow">Aba / Admin</p>
           <h1 className="admin-title">Sign in</h1>
           {!adminConfigured() ? (
-            <p className="admin-note">Admin access is not switched on. Set the <code>ADMIN_PASSWORD</code> environment variable (12+ characters) in Vercel and redeploy.</p>
+            <p className="admin-note">Admin access is not switched on. Set the <code>ADMIN_PASSWORD</code> environment variable (10+ characters) in Vercel and redeploy.</p>
           ) : (
             <form className="admin-login" method="post" action="/api/admin/login">
               <label htmlFor="admin-password">Password</label>

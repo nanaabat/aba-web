@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE = "aba_admin";
 const PASSWORD = process.env.ADMIN_PASSWORD || "";
 
-export const adminConfigured = () => PASSWORD.length >= 12;
+export const adminConfigured = () => PASSWORD.length >= 10;
 
 // Session token = HMAC of a fixed label with the admin password. Changing ADMIN_PASSWORD signs everyone out.
 export const sessionToken = () => createHmac("sha256", PASSWORD).update("aba-admin-session-v1").digest("hex");

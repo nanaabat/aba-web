@@ -22,7 +22,7 @@ The homepage contact form posts to `/api/contact`. Messages are stored in Redis 
 Environment variables (see `.env.example`):
 
 - `KV_REST_API_URL`, `KV_REST_API_TOKEN`: set automatically by the Vercel Marketplace "Upstash for Redis" integration.
-- `ADMIN_PASSWORD`: 12+ characters, used to sign in at `/admin`.
+- `ADMIN_PASSWORD`: 10+ characters, used to sign in at `/admin`.
 
 Without them the form shows a friendly "not accepting messages" notice and `/admin` explains what is missing. Spam protection: honeypot field, a minimum fill time, and a per-IP rate limit (5 messages per hour). Admin sign-in is rate limited to 10 attempts per 15 minutes.
 
