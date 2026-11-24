@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AbaLogo } from "./logo";
+import { DOUD_URL, ESI_URL, OOO_URL } from "./products";
 
 const footerGroups = [
   {
@@ -21,14 +23,15 @@ const footerGroups = [
     links: [
       { label: "About Aba", href: "/about" },
       { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/#contact" },
     ],
   },
   {
     name: "Products",
     links: [
-      { label: "OOO", href: "https://ooobrain.com/" },
-      { label: "Doud", href: "https://wedoudin.com/" },
-      { label: "Esi", href: "https://tryesi.com/" },
+      { label: "OOO", href: OOO_URL },
+      { label: "Doud", href: DOUD_URL },
+      { label: "Esi", href: ESI_URL },
     ],
   },
   {
@@ -70,9 +73,10 @@ export function SiteFooter() {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link href="/" aria-label="Aba home">
-            <span className="aba-wordmark" aria-hidden="true" />
+            <AbaLogo className="footer-logo" />
           </Link>
           <p>Make Imagination Physical.</p>
+          <p className="footer-belief">A good creation should enable other creations.</p>
         </div>
 
         <nav className="footer-links" aria-label="Footer">
@@ -91,7 +95,7 @@ export function SiteFooter() {
         <div className="footer-info">
           <div className="footer-mission">
             <h2>Our mission</h2>
-            <p>We build intelligent technologies that help people turn imagination into physical reality.</p>
+            <p>To build intelligent systems that expand the possibilities of creation.</p>
           </div>
           <div className="footer-login">
             <h2>Log in</h2>
@@ -101,7 +105,7 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-bottom">
-          <small>© {new Date().getFullYear()} Aba HQ, Inc.</small>
+          <small>© 2026 Aba HQ, Inc.</small>
           <nav aria-label="Social media">
             {socialLinks.map(({ label, href }) => (
               <a key={label} href={href}>{label}</a>

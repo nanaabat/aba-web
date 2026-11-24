@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { DOUD_URL as doudUrl } from "./products";
 
-const doudUrl = "https://wedoudin.com/";
 const roles = [
   "engineer",
   "architectural designer",
