@@ -35,7 +35,9 @@ h1,h2,h3,p{margin:0}
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px)}
 .nav__inner{max-width:var(--max);margin:0 auto;padding:12px var(--gutter);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;position:relative}
 .brand{display:inline-flex;text-decoration:none;color:var(--ink);justify-self:start}
-.brand__logo{height:34px;width:auto}
+.aba-logo{display:inline-flex;align-items:center;gap:11px}
+.aba-mark{width:32px;height:32px;border-radius:50%;display:block;flex:none;box-shadow:0 0 0 1px rgba(20,18,15,.08)}
+.aba-logo__word{height:23px;width:auto;display:block}
 .nav__links{list-style:none;margin:0;padding:0;display:flex;gap:6px}
 .nav__links a{display:inline-block;padding:7px 14px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--ink-2);transition:background .2s,color .2s,border-color .2s}
 .nav__links a:hover{background:var(--paper-2);color:var(--ink);border-color:var(--ink-3)}
@@ -50,7 +52,7 @@ h1,h2,h3,p{margin:0}
 .nav__contact{font-size:14px;text-decoration:none;color:var(--ink-2);padding:8px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav__contact:hover{color:var(--ink);border-bottom-color:var(--ink)}
 .nav__inner{grid-template-columns:1fr auto!important}
-@media (max-width:420px){.brand__logo{height:28px}}
+@media (max-width:420px){.aba-mark{width:28px;height:28px}.aba-logo__word{height:20px}}
 
 /* Footer */
 .foot{border-top:1px solid var(--rule);margin-top:clamp(40px,6vw,80px)}

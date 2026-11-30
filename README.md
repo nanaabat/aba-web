@@ -28,7 +28,7 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 
 ## Brand
 
-Logo files are in `public/brand/`: `logo.svg` / `logo-light.svg` (mark + wordmark), `mark.svg` / `mark-light.svg`, `wordmark.svg`, `favicon.svg`.
+Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched), `aba-mark-*.webp` / `aba-mark-256.png` / `aba-mark-512.png` (centered crops of it used as the mark), and `wordmark.svg`. Favicons, `apple-touch-icon.png`, `icon-192/512.png` and `og.png` in `public/` are crops of the same image.
 
 
 ## Structure
