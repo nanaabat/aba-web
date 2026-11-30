@@ -28,7 +28,7 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 
 ## Brand
 
-Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `aba-arc-ink.*` (arc for light surfaces) and `aba-arc-white.*` (glow for dark surfaces), both transparent, with alpha derived from the original's luminance; `wordmark-ink.svg` / `wordmark-light.svg` ("ABA" in Newsreader capitals, outlined); `lockup-ink.svg` / `lockup-light.svg` (arc + wordmark, self-contained). Favicons and `apple-touch-icon.png` keep a tight crop of the original on its dark field, because a transparent arc is unreadable at 16/32px. `og.png` is the original horizon with the headline and wordmark.
+Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `aba-arc-glow-*.{png,webp}` (the glowing arc lifted off its field, transparent; 144/288 px have a crisper core for small sizes, `large` is soft). The glow is white, so it is only used on near-black. `wordmark-light.svg` / `wordmark-ink.svg`: custom light wide "ABA" with the A crossbars drawn as the horizon arc (outlined). `lockup-light.svg` (transparent) and `lockup-on-night.svg` (on #161512). Favicons and `apple-touch-icon.png` are a tight crop of the original on its dark field. `og.png` is the original horizon with the headline and wordmark.
 
 
 ## Structure
