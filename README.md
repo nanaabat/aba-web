@@ -28,7 +28,7 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 
 ## Brand
 
-Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched), `aba-mark-*.webp` / `aba-mark-256.png` / `aba-mark-512.png` (centered crops of it used as the mark), and `wordmark.svg`. Favicons, `apple-touch-icon.png`, `icon-192/512.png` and `og.png` in `public/` are crops of the same image.
+Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `aba-arc-ink.*` (arc for light surfaces) and `aba-arc-white.*` (glow for dark surfaces), both transparent, with alpha derived from the original's luminance; `wordmark-ink.svg` / `wordmark-light.svg` ("ABA" in Newsreader capitals, outlined); `lockup-ink.svg` / `lockup-light.svg` (arc + wordmark, self-contained). Favicons and `apple-touch-icon.png` keep a tight crop of the original on its dark field, because a transparent arc is unreadable at 16/32px. `og.png` is the original horizon with the headline and wordmark.
 
 
 ## Structure
