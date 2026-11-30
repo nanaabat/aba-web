@@ -29,3 +29,8 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 ## Brand
 
 Logo files are in `public/brand/`: `logo.svg` / `logo-light.svg` (mark + wordmark), `mark.svg` / `mark-light.svg`, `wordmark.svg`, `favicon.svg`.
+
+
+## Structure
+
+Aba is a single page centered on its thesis (`app/page.tsx`): founding belief, mission, what we believe, principle, and a contact form. `/research`, `/work`, `/about` and `/careers` redirect to `/` with 308 (`next.config.mjs`). Messages go to the private `/admin` page.

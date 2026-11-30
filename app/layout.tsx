@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { AbaLogo } from "./logo";
-import { MobileMenu } from "./mobile-menu";
-import { SiteFooter } from "./site-footer";
-import { DOUD_URL } from "./products";
 import "./globals.css";
 
 const title = "Aba — A good creation should enable other creations.";
@@ -31,23 +28,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="nav" id="top">
           <div className="nav__inner">
             <Link href="/" className="brand" aria-label="Aba, home"><AbaLogo className="brand__logo" /></Link>
-            <nav aria-label="Primary">
-              <ul className="nav__links">
-                <li><Link href="/research">Research</Link></li>
-                <li><Link href="/work">Products</Link></li>
-                <li><Link href="/about">Company</Link></li>
-                <li><Link href="/careers">Careers</Link></li>
-              </ul>
-            </nav>
-            <div className="nav__actions">
-              <Link className="pill nav__contact" href="/#contact">Contact</Link>
-              <a className="pill pill--dark" href={DOUD_URL} target="_blank" rel="noopener noreferrer">Try Doud</a>
-              <MobileMenu />
-            </div>
+            <a className="nav__contact" href="/#contact">Contact</a>
           </div>
         </header>
         {children}
-        <SiteFooter />
+        <footer className="foot">
+          <div className="foot__inner">
+            <p className="foot__line">A good creation should enable other creations.</p>
+            <p className="foot__legal">© 2026 Aba HQ, Inc.</p>
+          </div>
+        </footer>
       </body>
     </html>
   );
