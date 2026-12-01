@@ -282,3 +282,57 @@ body{font-size:16px;line-height:1.5}
   .logo__mark--paper{margin-left:calc(var(--mark-h) * -.42)}
 }
 .foot__logo{--mark-h:26px;--cap:16px}
+
+/* ---- Accounts: sign up and sign in after Grok's sign-in screens (accounts.x.ai, measured Nov 30, 2026) ----
+   One centered 384px column; heading 30/36 weight 500, -0.75px (24/32 on phones); labels 14/20; inputs 44px pills with a
+   faint ring, 14px text; primary button a black 40px pill, 14px weight 500; one grey 14/20 line below. Black, white, greys. */
+.auth{min-height:calc(100svh - var(--header-h) - 160px);display:grid;place-items:start center;padding:clamp(72px,14vh,160px) 20px 96px}
+.auth__col{width:100%;max-width:384px;display:grid;gap:24px}
+.auth__head{display:grid;gap:8px;text-align:center}
+.auth__title{font-size:30px;line-height:36px;font-weight:500;letter-spacing:-.75px;color:var(--ink)}
+.auth__sub{font-size:14px;line-height:20px;color:var(--ink-3)}
+@media (max-width:767px){.auth__title{font-size:24px;line-height:32px;letter-spacing:-.6px}.auth{padding-top:64px}}
+.auth__form{display:grid;gap:16px}
+.auth__field{display:grid;gap:6px}
+.auth__field label{font-size:14px;line-height:20px;font-weight:500;color:var(--ink)}
+.auth__field input{height:44px;width:100%;padding:0 16px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,10,10,.14);font:400 14px/20px var(--sans);color:var(--ink);transition:box-shadow .15s}
+.auth__field input:hover{box-shadow:inset 0 0 0 1px rgba(10,10,10,.28)}
+.auth__field input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.auth__field input:focus-visible{outline:none}
+.auth__btn{height:40px;width:100%;margin-top:4px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 14px/20px var(--sans);letter-spacing:-.1px;cursor:pointer;transition:background .15s}
+.auth__btn:hover{background:#000}
+.auth__btn:disabled{opacity:.45;cursor:default}
+.auth__notice{font-size:14px;line-height:20px;padding:10px 16px;border-radius:12px;background:rgba(10,10,10,.05)}
+.auth__notice--error{color:var(--ink);font-weight:500}
+.auth__notice--info{color:var(--ink-2)}
+.auth__foot{text-align:center;font-size:14px;line-height:20px;color:var(--ink-3)}
+.auth__foot a{color:var(--ink);font-weight:500;text-decoration:none}
+.auth__foot a:hover{text-decoration:underline}
+
+/* Dashboard: Welcome to Aba */
+.dash{max-width:var(--max);margin:0 auto;padding:clamp(56px,10vh,112px) var(--margin) 96px;display:grid;gap:24px}
+.dash__head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;padding-bottom:24px}
+.dash__intro{display:grid;gap:12px;max-width:720px}
+.dash__title{font-weight:525;font-size:52px;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+@media (max-width:767px){.dash__title{font-size:36px}}
+.dash__lead{font-size:18px;line-height:30px;color:var(--ink-2)}
+.dash__card{background:var(--card);border-radius:16px;padding:32px;display:grid;gap:20px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.06)}
+@media (max-width:767px){.dash__card{padding:24px}}
+.dash__h2{font-size:24px;line-height:1.15;font-weight:500;letter-spacing:-.01em}
+.dash__count{font-size:14px;font-weight:500;color:var(--ink-3);vertical-align:middle;margin-left:6px}
+.dash__dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.dash__dl dt{font-size:13px;line-height:20px;color:var(--ink-3)}
+.dash__dl dd{margin:0;font-size:16px;line-height:24px;color:var(--ink);overflow-wrap:anywhere}
+.dash__danger summary{cursor:pointer;font-size:14px;color:var(--ink-3);width:max-content}
+.dash__danger summary:hover{color:var(--ink)}
+.dash__del{display:grid;gap:10px;margin-top:12px;max-width:420px}
+.dash__del label{font-size:14px;color:var(--ink-2)}
+.dash__delrow{display:flex;gap:8px}
+.dash__delrow input{flex:1;min-width:0;height:36px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,10,10,.14);font:400 14px var(--sans)}
+.dash__delrow input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.dash__muted{color:var(--ink-3);font-size:14px}
+.dash__list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dash__list li{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;align-items:baseline;padding:12px 16px;border-radius:12px;background:var(--paper);font-size:14px}
+.dash__list a{color:var(--ink-3);text-decoration:none;margin-left:8px}
+.dash__row-end{display:flex;gap:16px;align-items:baseline;color:var(--ink-3)}
+.dash__link{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}

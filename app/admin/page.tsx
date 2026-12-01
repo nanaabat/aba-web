@@ -36,7 +36,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
 
   let messages: { msg: ContactMessage }[] = [];
   let problem = "";
-  if (!storeConfigured()) problem = "Message storage is not connected. Add Upstash for Redis to the Vercel project (it sets KV_REST_API_URL and KV_REST_API_TOKEN) and redeploy.";
+  if (!storeConfigured()) problem = "Message storage is not connected. Connect a Vercel Blob store to the project (it sets BLOB_READ_WRITE_TOKEN) and redeploy.";
   else {
     try { messages = await listMessages(200); } catch { problem = "Could not reach message storage. Try again shortly."; }
   }

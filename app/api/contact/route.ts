@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
-import { LIST_KEY, rateLimited, redis, storeConfigured } from "../../../lib/store";
+import { rateLimited, saveMessage, storeConfigured } from "../../../lib/store";
 import { clientIp } from "../../../lib/admin-auth";
 
 export const dynamic = "force-dynamic";
@@ -23,15 +23,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
   }
   if (!storeConfigured()) {
-    console.error("Contact form: storage is not configured (set KV_REST_API_URL and KV_REST_API_TOKEN).");
+    console.error("Contact form: storage is not configured (connect a Vercel Blob store: BLOB_READ_WRITE_TOKEN).");
     return NextResponse.json({ ok: false, error: "unavailable" }, { status: 503 });
   }
   try {
-    if (await rateLimited(`contact:${clientIp(req.headers)}`, 5, 3600)) {
+    if (rateLimited(`contact:${clientIp(req.headers)}`, 5, 3600)) {
       return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
     }
     const record = { id: randomUUID(), name, email, organization, message, createdAt: new Date().toISOString(), ua: clean(req.headers.get("user-agent"), 200) };
-    await redis([["LPUSH", LIST_KEY, JSON.stringify(record)], ["LTRIM", LIST_KEY, 0, 1999]]);
+    await saveMessage(record);
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("Contact form store error", e);
