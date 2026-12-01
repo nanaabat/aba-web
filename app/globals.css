@@ -44,7 +44,11 @@ h1,h2,h3,p{margin:0}
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px)}
 .nav__inner{height:var(--header-h);display:flex;justify-content:space-between;align-items:center;gap:24px}
 .brand{display:inline-flex;text-decoration:none;color:var(--ink)}
-.brand__logo{height:24px;width:auto;display:block;overflow:visible}
+.logo{display:inline-flex;align-items:center;gap:calc(var(--logo-h) * .36);height:var(--logo-h);color:inherit}
+.logo__glow{height:100%;aspect-ratio:296/132;background:currentColor;-webkit-mask:url("/brand/aba-glow-ink.png") center/contain no-repeat;mask:url("/brand/aba-glow-ink.png") center/contain no-repeat}
+.logo[data-tone="glow"] .logo__glow{-webkit-mask-image:url("/brand/aba-glow-light.png");mask-image:url("/brand/aba-glow-light.png")}
+.logo__word{height:56%;width:auto;display:block;transform:translateY(8%)}
+.brand__logo{--logo-h:28px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:500;font-family:inherit;line-height:1.2;text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .pill:hover{background:var(--ink);color:var(--paper)}
 .pill--dark{background:var(--ink);color:var(--paper)}
@@ -58,7 +62,7 @@ h1,h2,h3,p{margin:0}
 /* Footer */
 .foot{margin-top:var(--space-xl)}
 .foot__inner{padding-block:var(--space-md) var(--space-lg);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.foot__logo{height:22px;width:auto;display:block;margin-right:auto}
+.foot__logo{--logo-h:24px;margin-right:auto}
 .foot__line{font-size:15px;color:var(--ink-2)}
 .foot__legal{font-size:13px;color:var(--ink-3)}
 
