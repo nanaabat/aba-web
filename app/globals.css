@@ -267,3 +267,18 @@ body{font-size:16px;line-height:1.5}
 @media (max-width:767px){.panel__content{padding:24px}}
 .foot__line{font-size:13px;line-height:20px}
 .foot__logo{--mark-h:26px}
+
+/* ---- live v1: uppercase ABA wordmark; header placed like anthropic.com ----
+   768px and up: 84px header, the mark and ABA sit at the content margin (no box), ABA cap height 20px, controls right.
+   Phones: the glow mark alone, plus the controls. */
+.logo__word{height:var(--cap,calc(var(--mark-h) * .66));margin-top:0}
+.brand__logo,.mo__logo{--mark-h:30px;--cap:18px}
+@media (max-width:767px){.brand__logo .logo__word,.mo__logo .logo__word{display:none}.brand__logo,.mo__logo{--mark-h:36px}}
+@media (min-width:768px){
+  :root{--header-h:84px}
+  .nav__inner{max-width:var(--max);padding-inline:var(--margin)}
+  .mo__top{margin-inline:0}
+  .brand__logo,.mo__logo{--mark-h:32px;--cap:20px}
+  .logo__mark--paper{margin-left:calc(var(--mark-h) * -.42)}
+}
+.foot__logo{--mark-h:26px;--cap:16px}
