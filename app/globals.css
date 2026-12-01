@@ -198,7 +198,7 @@ section{position:relative}
 .admin-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:14px;color:var(--ink-3)}
 .admin-meta strong{color:var(--ink);font-size:16px}
 .admin-message{white-space:pre-wrap;color:var(--ink);line-height:1.55}
-.admin-delete{background:none;border:0;padding:0;color:#9b3b1d;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+.admin-delete{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
 
 
 @media (prefers-reduced-motion:reduce){
