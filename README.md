@@ -28,7 +28,7 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 
 ## Brand
 
-Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `lockup-ink.svg` / `lockup-light.svg` (mark + wordmark), `mark-ink.svg` / `mark-light.svg`, `wordmark-ink.svg` / `wordmark-light.svg`. The mark is her horizon redrawn for light backgrounds: a crisp tapered rim with a soft falloff beneath. The wordmark is "Aba" in Instrument Serif, hand-kerned. `aba-arc-glow-*` are her glow lifted off its field, for dark surfaces only. Favicons and `apple-touch-icon.png` are a tight crop of the original on its dark field.
+Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `lockup-ink.svg` / `lockup-light.svg` (mark + wordmark), `mark-ink.svg` / `mark-light.svg`, `wordmark-ink.svg` / `wordmark-light.svg`. The mark is her horizon redrawn for light backgrounds: a crisp tapered rim with a soft falloff beneath. The wordmark is "Aba" in Inter Medium (OFL), the same sans used across the site. `aba-arc-glow-*` are her glow lifted off its field, for dark surfaces only. Favicons and `apple-touch-icon.png` are a tight crop of the original on its dark field.
 
 
 ## Structure

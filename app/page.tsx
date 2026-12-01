@@ -30,11 +30,13 @@ export default function Home() {
       </section>
 
       <section className="mission" id="mission" aria-labelledby="mission-title">
+        <div className="mission__card">
         <div className="mission__inner">
           <p className="eyebrow"><span className="index index--inline">02</span> Our mission</p>
           <h2 className="mission__text" id="mission-title">To build intelligent systems that expand the possibilities of creation.</h2>
         </div>
         <div className="mission__rule" aria-hidden="true"><GrowthCanvas name="line" className="growth growth--line" /></div>
+        </div>
       </section>
 
       <section className="block" id="believe" aria-labelledby="believe-title">
