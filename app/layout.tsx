@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AbaLogo } from "./logo";
 import "./globals.css";
 
-const title = "Aba — A good creation should enable other creations.";
+const title = "Aba. A good creation should enable other creations.";
 const description = "Aba is a technology and AI research company. Our mission: to build intelligent systems that expand the possibilities of creation.";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
-export const viewport: Viewport = { themeColor: "#161512", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f4f2ec", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="foot">
           <div className="foot__inner">
-            <AbaLogo className="foot__logo" />
+            <AbaLogo className="foot__logo" id="f" />
             <p className="foot__line">A good creation should enable other creations.</p>
             <p className="foot__legal">© 2026 Aba HQ, Inc.</p>
           </div>

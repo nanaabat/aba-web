@@ -1,6 +1,6 @@
 # Aba Web
 
-Corporate website for Aba HQ, Inc. — **A good creation should enable other creations.**
+Corporate website for Aba HQ, Inc.: **A good creation should enable other creations.**
 
 ## Local development
 
@@ -28,7 +28,7 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 
 ## Brand
 
-Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `aba-arc-glow-*.{png,webp}` (the glowing arc lifted off its field, transparent; 144/288 px have a crisper core for small sizes, `large` is soft). The glow is white, so it is only used on near-black. `wordmark-light.svg` / `wordmark-ink.svg`: custom light wide "ABA" with the A crossbars drawn as the horizon arc (outlined). `lockup-light.svg` (transparent) and `lockup-on-night.svg` (on #161512). Favicons and `apple-touch-icon.png` are a tight crop of the original on its dark field. `og.png` is the original horizon with the headline and wordmark.
+Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original horizon image, untouched); `lockup-ink.svg` / `lockup-light.svg` (mark + wordmark), `mark-ink.svg` / `mark-light.svg`, `wordmark-ink.svg` / `wordmark-light.svg`. The mark is her horizon redrawn for light backgrounds: a crisp tapered rim with a soft falloff beneath. The wordmark is "Aba" in Instrument Serif, hand-kerned. `aba-arc-glow-*` are her glow lifted off its field, for dark surfaces only. Favicons and `apple-touch-icon.png` are a tight crop of the original on its dark field.
 
 
 ## Structure
