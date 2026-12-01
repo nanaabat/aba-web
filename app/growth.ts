@@ -138,7 +138,7 @@ export function attachGrowth(canvas: HTMLCanvasElement, name: GrowthName, stage 
   const dark = cfg.theme === "dark";
   const base = dark ? "239,233,220" : "23,22,20";
   const peak = dark ? 0.5 : 0.55;
-  const ember = "196,86,46";
+  const ember = base; // drawing front in ink, no accent colour
   let data = { nodes: [] as Node[], segs: [] as Seg[] }, W = 1, H = 1;
   let start: number | null = null, raf = 0, visible = false, done = false, startOffset = 0;
 
