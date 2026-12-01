@@ -6,12 +6,12 @@ export default function Home() {
     <main id="main" className="aba-home">
       {/* Founding belief: the central visual statement */}
       <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__text">
+          <p className="eyebrow">Our founding belief</p>
+          <h1 id="hero-title" className="hero__title">Creation should enable more creation.</h1>
+        </div>
         <div className="panel panel--hero">
           <GrowthCanvas name="hero" />
-          <div className="panel__content">
-            <p className="eyebrow eyebrow--light">Our founding belief</p>
-            <h1 id="hero-title" className="display">Creation should enable more creation.</h1>
-          </div>
           <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
         </div>
       </section>
