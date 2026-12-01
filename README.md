@@ -28,7 +28,7 @@ Without them the form shows a friendly "not accepting messages" notice and `/adm
 
 ## Brand
 
-Logo files are in `public/brand/`: `aba-logo-original.png` (Nana's original glow image, untouched). The logo is that glow with its black field removed: `aba-glow-light.png` / `aba-glow-full-light.png` (white glow, for dark and colored backgrounds), `aba-glow-ink.png` / `aba-glow-full-ink.png` (near-black for light backgrounds, drawn to read like the white glow: crisp ink crest, shading falling away, soft light halo; the site uses their alpha as a CSS mask filled with currentColor), `aba-mark-*-512.png` (square marks). `wordmark-*.svg` is the lowercase aba wordmark (after Nana's reference: heavy and tight, b ascender at a normal letter height; Inter Black outlines condensed and reworked); `lockup-ink.svg` / `lockup-light.svg` pair mark and wordmark. Favicons and `apple-touch-icon.png` are the glow on its dark field.
+Logo files are in `public/brand/`: `aba-logo-original.png` is Nana's glow image, untouched, and it is the logo: the whole square composition (dark field, sphere, light breaking over its edge, halo). On the site it sits on the light page as a contained rounded tile, like an app icon: `aba-tile-*.png` are a square crop of her image with no pixel changes (radius 22.5%). `wordmark-*.svg` is the lowercase aba wordmark (after Nana's reference: heavy and tight, b ascender at a normal letter height; Inter Black outlines condensed and reworked); `lockup-*.svg` is the tile beside the wordmark. Favicons and app icons are the same crop of her image. Earlier cutout glow masks (`aba-glow-*`) are kept for reference. Full exports, including a white-background light-world version, live outside the repo in brand-output.
 
 
 ## Structure
