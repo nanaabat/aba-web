@@ -145,7 +145,7 @@ export function HeaderControls() {
           </nav>
           <div className="mo__foot">
             <a href="mailto:hello@abaxvi.com">hello@abaxvi.com</a>
-            <span>A good creation should enable other creations.</span>
+            <span>Creation should enable more creation.</span>
           </div>
         </div>, document.body
       )}

@@ -10,7 +10,7 @@ export default function Home() {
           <GrowthCanvas name="hero" />
           <div className="panel__content">
             <p className="eyebrow eyebrow--light">Our founding belief</p>
-            <h1 id="hero-title" className="display">A good creation should enable other creations.</h1>
+            <h1 id="hero-title" className="display">Creation should enable more creation.</h1>
           </div>
           <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
         </div>

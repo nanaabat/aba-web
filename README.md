@@ -1,6 +1,6 @@
 # Aba Web
 
-Corporate website for Aba HQ, Inc.: **A good creation should enable other creations.**
+Corporate website for Aba HQ, Inc.: **Creation should enable more creation.**
 
 ## Local development
 

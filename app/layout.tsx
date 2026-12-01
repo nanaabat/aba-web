@@ -4,14 +4,14 @@ import { AbaLogo } from "./logo";
 import { HeaderControls } from "./header-controls";
 import "./globals.css";
 
-const title = "Aba. A good creation should enable other creations.";
+const title = "Aba. Creation should enable more creation.";
 const description = "Aba is a technology and AI research company. Our mission: to build intelligent systems that expand the possibilities of creation.";
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s | Aba" },
   description,
   metadataBase: new URL("https://abaxvi.com"),
-  openGraph: { type: "website", siteName: "Aba", title, description: "To build intelligent systems that expand the possibilities of creation.", url: "https://abaxvi.com/", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Aba. A good creation should enable other creations." }] },
+  openGraph: { type: "website", siteName: "Aba", title, description: "To build intelligent systems that expand the possibilities of creation.", url: "https://abaxvi.com/", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Aba. Creation should enable more creation." }] },
   twitter: { card: "summary_large_image", title, description: "To build intelligent systems that expand the possibilities of creation.", images: ["/og.png"] },
   icons: {
     icon: [
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="foot">
           <div className="foot__inner">
             <AbaLogo className="foot__logo" />
-            <p className="foot__line">A good creation should enable other creations.</p>
+            <p className="foot__line">Creation should enable more creation.</p>
             <p className="foot__legal">© 2026 Aba HQ, Inc.</p>
           </div>
         </footer>
