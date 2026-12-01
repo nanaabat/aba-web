@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { AbaLogo } from "./logo";
+import { HeaderControls } from "./header-controls";
 import "./globals.css";
 
 const title = "Aba. A good creation should enable other creations.";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="nav" id="top">
           <div className="nav__inner">
             <Link href="/" className="brand" aria-label="Aba, home"><AbaLogo className="brand__logo" /></Link>
-            <a className="nav__contact" href="/#contact">Contact</a>
+            <HeaderControls />
           </div>
         </header>
         {children}
