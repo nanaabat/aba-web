@@ -122,6 +122,7 @@ h1,h2,h3,p{margin:0}
 .eyebrow--light{color:var(--cream-2)}
 .index{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ember);margin-bottom:6px}
 .index--inline{display:inline;margin:0 8px 0 0}
+.eyebrow--light .index{color:var(--cream)}
 .display{font-weight:500;letter-spacing:-.04em;line-height:1;font-size:clamp(44px,6.4vw,104px);color:var(--cream);max-width:13ch;text-wrap:balance}
 .statement{font-weight:500;font-size:clamp(32px,3.9vw,60px);line-height:1.05;letter-spacing:-.035em;max-width:18ch;text-wrap:balance}
 .statement--sm{font-size:clamp(28px,3vw,44px);max-width:18ch}
