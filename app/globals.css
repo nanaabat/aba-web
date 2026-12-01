@@ -92,7 +92,10 @@ h1,h2,h3,p{margin:0}
 .mo__brand{display:inline-flex;color:#fff;text-decoration:none}
 .mo__logo{--mark-h:36px}
 @media (min-width:1280px){.mo__logo{--mark-h:40px}}
-.logo__mark--night{border-radius:0}
+.logo__mark--night,.logo__mark--paper{border-radius:0}
+/* paper mark: her full composition rendered on the page colour; its square is invisible, so it is drawn larger than the
+   layout box and the crest sits on the wordmark baseline like a horizon */
+.logo__mark--paper{width:calc(var(--mark-h) * 1.7);height:calc(var(--mark-h) * 1.7);margin:calc(var(--mark-h) * -.35) calc(var(--mark-h) * -.42) calc(var(--mark-h) * -.35) calc(var(--mark-h) * -.28)}
 .mo__close{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
 .mo__close:hover{background:rgba(255,255,255,.14)}
 .mo__nav{display:grid;gap:clamp(6px,1.2vw,14px);margin-top:clamp(40px,10vh,120px);justify-items:start}
