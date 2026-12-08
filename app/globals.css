@@ -376,3 +376,8 @@ body{font-size:16px;line-height:1.5}
 /* ---- Dec 8: solid header. The translucent blurred header turned grey (222,220,215) over the dark hero image.
    Solid page colour, no blur, so the header always matches the page. ---- */
 .nav{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ---- Dec 8 footer option D (picked by Nana): no mark, text only. The blurry glow and the bold ABA wordmark are removed
+   from the shared footer. Phones: the tagline and the copyright stack on the left with a 6px row gap, as in the option D
+   screenshot. Desktop: the tagline sits at the left content margin and the copyright on the right. ---- */
+@media (max-width:767px){.foot__inner{row-gap:6px}}

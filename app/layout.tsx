@@ -44,7 +44,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="foot">
           <div className="foot__inner">
-            <AbaLogo className="foot__logo" />
             <p className="foot__line">Creation should enable more creation.</p>
             <p className="foot__legal">© 2026 Aba HQ, Inc.</p>
           </div>
