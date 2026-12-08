@@ -14,10 +14,27 @@ const WORDMARK = "M639.1 770.0 L368.9 770.0 L270.0 1000.0 L0.0 1000.0 L430.0 0.0
 // edges are fully transparent, so nothing is clipped. The wrapper is the visible glow's width; the image is placed so the
 // visible glow starts at the content left margin, and shifted so the visible glow is centred in the header.
 export function AbaLogo({ className, night = false, mark = false }: { className?: string; night?: boolean; mark?: boolean }) {
-  if (mark) {
+  // Dark menu overlay: her light-on-dark glow on its own, no tile. It is her original light map as a transparent image,
+  // so her dark field continues into the overlay with no visible square.
+  if (mark && night) {
     return (
       <span className={`logo logo--mark ${className ?? ""}`} aria-hidden="true">
-        <img className="logo__glow" src={night ? "/brand/aba-glow-light-full.png" : "/brand/aba-glow-ink-full.png"} alt="" width={945} height={490} />
+        <img className="logo__glow" src="/brand/aba-glow-light-full.png" alt="" width={945} height={490} />
+      </span>
+    );
+  }
+  if (mark) {
+    return (
+      <span className={`logo logo--mark logo--tile ${className ?? ""}`} aria-hidden="true">
+        <img
+          className="logo__tile"
+          src="/brand/aba-header-tile-108.png"
+          srcSet="/brand/aba-header-tile-96.png 96w, /brand/aba-header-tile-108.png 108w, /brand/aba-header-tile-324.png 324w"
+          sizes="36px"
+          alt=""
+          width={108}
+          height={108}
+        />
       </span>
     );
   }
@@ -31,3 +48,9 @@ export function AbaLogo({ className, night = false, mark = false }: { className?
     </span>
   );
 }
+
+// Header tile (glow redo option D, picked by Nana on Dec 8): her original glow image, light glow on its dark field, as a
+// small dark rounded-square tile. Cropped from brand-input/aba-glow-final.png (1024px) at x 212..812, y 364..964, so the
+// luminous crest fills about 80% of the tile width while keeping her composition (dark field above, the body fading below).
+// In the dark menu overlay the cropped tile would show a faint square (the crop's side edges carry her halo, about 30..39,
+// and its bottom about 15, against the overlay's 19), so the overlay keeps her light-on-dark glow without a tile.
