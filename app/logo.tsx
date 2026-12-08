@@ -15,9 +15,19 @@ const WORDMARK = "M639.1 770.0 L368.9 770.0 L270.0 1000.0 L0.0 1000.0 L430.0 0.0
 // visible glow starts at the content left margin, and shifted so the visible glow is centred in the header.
 export function AbaLogo({ className, night = false, mark = false }: { className?: string; night?: boolean; mark?: boolean }) {
   if (mark) {
+    // Glow redo (Dec 8): option B, an ink globe with a thin luminous rim cut inside its top edge, drawn as a vector from
+    // her glow's globe so it stays sharp at header size. Light version on the dark menu overlay.
+    const sfx = night ? "n-" : "-";
     return (
-      <span className={`logo logo--mark ${className ?? ""}`} aria-hidden="true">
-        <img className="logo__glow" src={night ? "/brand/aba-glow-light-full.png" : "/brand/aba-glow-ink-full.png"} alt="" width={945} height={490} />
+      <span className={`logo logo--mark logo--hm ${className ?? ""}`} aria-hidden="true">
+        <svg className="logo__hm" viewBox="50 50 400 400" focusable="false">
+          <defs>
+            <linearGradient id={`hmB${sfx}rB`} gradientUnits="userSpaceOnUse" x1="0" y1="86.5" x2="0" y2="290.9"><stop offset="0" stopColor="#fff" /><stop offset="0.6" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+            <mask id={`hmB${sfx}mrB`} maskUnits="userSpaceOnUse" x="50" y="50" width="400" height="400"><rect x="50" y="50" width="400" height="400" fill={`url(#hmB${sfx}rB)`} /></mask>
+          </defs>
+          <circle cx="250" cy="250" r="200" fill={night ? "#f4f2ec" : "#161512"} />
+          <circle cx="250" cy="250" r="163.5" fill="none" stroke={night ? "#131313" : "#f4f2ec"} strokeWidth="13" mask={`url(#hmB${sfx}mrB)`} />
+        </svg>
       </span>
     );
   }

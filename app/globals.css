@@ -365,3 +365,14 @@ body{font-size:16px;line-height:1.5}
 @media (min-width:768px){.logo--mark{--gh:54px}}
 /* Phones: the header row sits at 20px; the content margin is 24px. Move the header mark to the content margin. */
 @media (max-width:767px){.brand .logo--mark,.mo__brand .logo--mark{margin-left:4px}}
+
+/* ---- Dec 8 glow redo: header mark option B (ink globe, thin luminous rim inside the top edge), vector ----
+   Phone: 28px. Desktop (768px and up): 32px. Sits on the content left margin (phone header row is padded 20px, content 24px). */
+.logo--hm{display:flex!important;align-items:center;width:auto!important;height:auto!important;transform:none!important}
+.logo--hm .logo__hm{display:block;width:28px;height:28px;overflow:visible}
+@media (min-width:768px){.logo--hm .logo__hm{width:32px;height:32px}}
+@media (max-width:767px){.brand .logo--hm,.mo__brand .logo--hm{margin-left:4px}}
+
+/* ---- Dec 8 glow redo: solid header. The translucent blurred header turned grey (222,220,215) over the dark hero image.
+   Solid page colour, no blur, so the header always matches the page. ---- */
+.nav{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
