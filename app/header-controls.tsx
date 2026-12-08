@@ -133,7 +133,7 @@ export function HeaderControls() {
       {menu && createPortal(
         <div className="mo" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mo__top">
-            <Link href="/" className="mo__brand" aria-label="Aba, home" onClick={() => { closeAll(); }}><AbaLogo className="mo__logo" night /></Link>
+            <Link href="/" className="mo__brand" aria-label="Aba home" onClick={() => { closeAll(); }}><AbaLogo className="mo__logo" night mark /></Link>
             <button type="button" className="mo__close" aria-label="Close menu" onClick={() => setMenu(false)}><CloseIcon /></button>
           </div>
           <nav className="mo__nav" aria-label="Sections">

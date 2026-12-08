@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Skip to content</a>
         <header className="nav" id="top">
           <div className="nav__inner">
-            <Link href="/" className="brand" aria-label="Aba, home"><AbaLogo className="brand__logo" /></Link>
+            <Link href="/" className="brand" aria-label="Aba home"><AbaLogo className="brand__logo" mark /></Link>
             <HeaderControls />
           </div>
         </header>

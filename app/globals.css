@@ -356,3 +356,12 @@ body{font-size:16px;line-height:1.5}
 .contact-done .statement{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.6px}
 .contact-done p{font-size:14px;line-height:20px}
 @media (max-width:620px){.contact-form{max-width:none}}
+
+/* ---- Dec 8: header logo option D, the full ink glow alone (no wordmark in the header; ABA stays in the footer) ----
+   Image 945x490; visible glow (alpha > 0.08) x 147..770, y 142..445. Phone: image height 44px. Desktop (768px and up): 54px. */
+.logo--mark{--gh:44px;--gs:calc(var(--gh) / 490);position:relative;display:block;flex:none;width:calc(623 * var(--gs));height:var(--gh);overflow:visible;
+  transform:translateY(calc((245 - 293.5) * var(--gs)))}
+.logo--mark .logo__glow{position:absolute;top:0;left:calc(-147 * var(--gs));width:calc(945 * var(--gs));height:var(--gh);max-width:none;border-radius:0}
+@media (min-width:768px){.logo--mark{--gh:54px}}
+/* Phones: the header row sits at 20px; the content margin is 24px. Move the header mark to the content margin. */
+@media (max-width:767px){.brand .logo--mark,.mo__brand .logo--mark{margin-left:4px}}
