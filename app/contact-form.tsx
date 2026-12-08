@@ -55,7 +55,7 @@ export function ContactForm() {
         <input id="cf-email" name="email" type="email" autoComplete="email" required maxLength={200} />
       </div>
       <div className="field field--wide">
-        <label htmlFor="cf-org">Organization <span>(optional)</span></label>
+        <label htmlFor="cf-org">Organization (optional)</label>
         <input id="cf-org" name="organization" autoComplete="organization" maxLength={160} />
       </div>
       <div className="field field--wide">
@@ -68,7 +68,7 @@ export function ContactForm() {
       </div>
       <div className="contact-actions">
         <button className="pill pill--dark" type="submit" disabled={state === "sending"}>
-          {state === "sending" ? "Sending…" : "Send message"} <span aria-hidden="true">→</span>
+          {state === "sending" ? "Sending…" : "Send message"}
         </button>
         <p className="form-error" role="alert" aria-live="polite">{error}</p>
       </div>

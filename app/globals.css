@@ -336,3 +336,23 @@ body{font-size:16px;line-height:1.5}
 .dash__list a{color:var(--ink-3);text-decoration:none;margin-left:8px}
 .dash__row-end{display:flex;gap:16px;align-items:baseline;color:var(--ink-3)}
 .dash__link{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+
+/* ---- Dec 8: "Write to Aba." contact form in the Grok-style auth aesthetic ----
+   Same as /signup and /signin: labels 14/20 weight 500 sentence case in ink; 44px pill inputs, white with a faint ring;
+   black 40px pill button, 14px weight 500; 16px between fields. One 420px column under the heading, left aligned. */
+.contact-form{margin-top:32px;grid-template-columns:1fr;gap:16px;max-width:420px}
+.contact-form .field{gap:6px}
+.contact-form .field label{font-family:var(--sans);font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink)}
+.contact-form .field input,.contact-form .field textarea{height:44px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(10,10,10,.14);font:400 14px/20px var(--sans);color:var(--ink);transition:box-shadow .15s}
+.contact-form .field textarea{height:auto;min-height:132px;padding:12px 16px;border-radius:22px;line-height:20px;resize:none}
+.contact-form .field input:hover,.contact-form .field textarea:hover{box-shadow:inset 0 0 0 1px rgba(10,10,10,.28)}
+.contact-form .field input:focus,.contact-form .field textarea:focus,.contact-form .field input:focus-visible,.contact-form .field textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.contact-actions{margin-top:4px;gap:12px;display:grid;justify-items:stretch}
+.contact-form .contact-actions .pill{height:40px;width:100%;justify-content:center;border-radius:999px;background:var(--ink);color:#fff;font:500 14px/20px var(--sans);letter-spacing:-.1px}
+.contact-form .contact-actions .pill:hover{background:#000}
+.contact-form .form-error:empty{display:none}
+.contact-form .form-error{font-size:14px;line-height:20px;padding:10px 16px;border-radius:12px;background:rgba(10,10,10,.05)}
+.contact-done{margin-top:32px;max-width:420px;gap:12px}
+.contact-done .statement{font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.6px}
+.contact-done p{font-size:14px;line-height:20px}
+@media (max-width:620px){.contact-form{max-width:none}}
