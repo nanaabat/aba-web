@@ -89,13 +89,19 @@ export default function Home() {
   return (
     <main id="main">
       <section className="hero-frame" aria-labelledby="hero-title">
-        <Plate src="/visuals/aba-hero.jpg" tone="#121416" priority className="plate--hero">
+        <Plate
+          src="/visuals/aba-hero.jpg"
+          video={{ webm: "/visuals/aba-hero.webm", mp4: "/visuals/aba-hero.mp4" }}
+          tone="#1a1c14"
+          priority
+          className="plate--hero"
+        >
           <div className="hero__copy">
             <Eyebrow>Our founding belief</Eyebrow>
             <Rise as="h1" id="hero-title" className="hero__title" text="Creation should enable more creation." />
           </div>
           <a className="hero-card" href="#belief">
-            <img className="hero-card__img" src="/visuals/aba-cnc.jpg" alt="" />
+            <img className="hero-card__img" src="/visuals/aba-story.jpg" alt="" />
             <span className="hero-card__body">
               <span className="hero-card__title">Creation is not an endpoint. It is a beginning.</span>
               <span className="hero-card__go" aria-hidden="true">

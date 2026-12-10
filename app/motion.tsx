@@ -94,6 +94,7 @@ export function Plate({
   tone,
   name,
   priority = false,
+  video,
   children,
   className = "",
 }: {
@@ -101,13 +102,34 @@ export function Plate({
   tone: string;
   name?: string;
   priority?: boolean;
+  video?: { webm: string; mp4: string };
   children?: React.ReactNode;
   className?: string;
 }) {
   const { ref, on } = useInView<HTMLDivElement>(0.28);
+  const [videoOn, setVideoOn] = useState(Boolean(video));
+  useEffect(() => {
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setVideoOn(false);
+  }, [video]);
   return (
     <div ref={ref} className={`plate ${className}`} data-on={on ? "" : undefined} style={{ background: tone }}>
       <img className="plate__img" src={src} alt="" fetchPriority={priority ? "high" : "auto"} />
+      {video && videoOn ? (
+        <video
+          className="plate__video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={src}
+          aria-hidden="true"
+          onError={() => setVideoOn(false)}
+        >
+          <source src={video.webm} type="video/webm" />
+          <source src={video.mp4} type="video/mp4" />
+        </video>
+      ) : null}
       <span className="plate__shade" aria-hidden="true" />
       <span className="plate__scan" aria-hidden="true" />
       {name ? <p className="plate__name" aria-hidden="true">{name}</p> : null}

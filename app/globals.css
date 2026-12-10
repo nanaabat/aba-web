@@ -125,7 +125,11 @@ html:not(.js) .rise__clip>span{transform:none}
 /* Frames */
 .plate{position:relative;isolation:isolate;overflow:hidden;height:70svh;min-height:420px;background:#58666f}
 .plate--hero{height:100svh;min-height:560px}
-.plate__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.plate__img,.plate__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate__img{transform:scale(1.06)}
+.plate__video{z-index:1}
+.plate__shade,.plate__scan{z-index:2}
+.plate__name,.hero__copy,.hero-card,.not-found__copy{z-index:3}
 .plate[data-on] .plate__img{animation:drift 16s var(--ease) forwards}
 @keyframes drift{to{transform:scale(1)}}
 .plate__shade{position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,rgb(0 0 0 / .45),transparent);pointer-events:none}
@@ -149,7 +153,7 @@ html:not(.js) .rise__clip>span{transform:none}
 
 .hero-card{display:none}
 @media (min-width:1024px){
-  .hero-card{position:absolute;z-index:1;right:48px;bottom:48px;display:flex;align-items:center;gap:12px;width:434px;padding:4px;border-radius:16px;background:#fff;color:rgb(0 0 0 / .66);text-decoration:none;filter:drop-shadow(0 1px 1.5px rgb(0 0 0 / .1));opacity:0;transform:translateY(16px)}
+  .hero-card{position:absolute;z-index:4;right:48px;bottom:48px;display:flex;align-items:center;gap:12px;width:434px;padding:4px;border-radius:16px;background:#fff;color:rgb(0 0 0 / .66);text-decoration:none;filter:drop-shadow(0 1px 1.5px rgb(0 0 0 / .1));opacity:0;transform:translateY(16px)}
   .plate[data-on] .hero-card{animation:card-in .9s var(--ease) .7s forwards}
   @keyframes card-in{to{opacity:1;transform:none}}
 }
@@ -326,6 +330,7 @@ html:not(.js) .rise__clip>span{transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .type-ch,.rise__clip>span{opacity:1!important;transform:none!important}
   .plate__img{transform:none}
+  .plate__video{display:none}
   .hero-card{opacity:1;transform:none}
   .mo{clip-path:none}
   .plate__scan{display:none}
