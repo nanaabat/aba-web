@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { GrowthCanvas } from "./growth-canvas";
+import { Eyebrow, Plate } from "./motion";
 
 export default function NotFound() {
   return (
-    <main id="main" className="hero hero--404">
-      <section className="panel panel--hero panel--404" aria-labelledby="nf-title">
-        <GrowthCanvas name="sprout" stage={2} />
-        <div className="panel__content">
-          <p className="eyebrow eyebrow--light">404</p>
-          <h1 id="nf-title" className="display">Nothing has grown here yet.</h1>
-          <p><Link className="pill pill--light" href="/">Return to Aba</Link></p>
+    <main id="main" className="not-found">
+      <Plate src="/visuals/aba-part.jpg" tone="#141618" className="plate--hero">
+        <div className="not-found__copy">
+          <Eyebrow>404</Eyebrow>
+          <h1 id="nf-title" className="not-found__title">Nothing has been built here yet.</h1>
+          <Link className="btn-go" href="/">Return to Aba</Link>
         </div>
-      </section>
+      </Plate>
     </main>
   );
 }
