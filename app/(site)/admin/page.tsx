@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { adminConfigured, isAdmin } from "../../lib/admin-auth";
-import { listMessages, storeConfigured, type ContactMessage } from "../../lib/store";
+import { adminConfigured, isAdmin } from "../../../lib/admin-auth";
+import { listMessages, storeConfigured, type ContactMessage } from "../../../lib/store";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };

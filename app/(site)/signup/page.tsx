@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { accountsEnabled, currentAccount } from "../../lib/accounts";
-import { AuthShell, Field, FootLink, Notice } from "../auth-ui";
+import { accountsEnabled, currentAccount } from "../../../lib/accounts";
+import { AuthShell, Field, FootLink, Notice } from "../../auth-ui";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Sign up", robots: { index: false } };

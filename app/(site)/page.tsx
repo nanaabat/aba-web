@@ -1,6 +1,6 @@
-import { ContactForm } from "./contact-form";
-import { CornerIndex, IndexBoard, OrbitCube, ToolRail } from "./stage";
-import { Wordmark } from "./wordmark";
+import { ContactForm } from "../contact-form";
+import { CornerIndex, IndexBoard, OrbitCube, ToolRail } from "../stage";
+import { Wordmark } from "../wordmark";
 
 export default function Home() {
   return (
