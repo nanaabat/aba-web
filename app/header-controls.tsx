@@ -5,7 +5,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AbaLogo } from "./logo";
 
 const NAV = [
   { id: "top", label: "Home", href: "/#top" },
@@ -23,7 +22,7 @@ function SearchIcon() {
   return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M15.5 15.5L20 20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
 }
 function MenuIcon() {
-  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
+  return <svg viewBox="0 0 14 8" width="14" height="8" aria-hidden="true"><path d="M0 .5h14M0 7.5h14" stroke="currentColor" strokeWidth="1" /></svg>;
 }
 function CloseIcon() {
   return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
@@ -110,7 +109,7 @@ export function HeaderControls() {
         )}
       </div>
       <button type="button" className="hc__sq" aria-label="Search" onClick={() => { setJoin(false); setSearch(true); }}><SearchIcon /></button>
-      <button type="button" className="hc__sq hc__sq--fill" aria-label="Menu" aria-expanded={menu} onClick={() => { setJoin(false); setMenu(true); }}><MenuIcon /></button>
+      <button type="button" className="hc__pill" aria-label={menu ? "Close menu" : "Menu"} aria-expanded={menu} onClick={() => { setJoin(false); setMenu((v) => !v); }}>{menu ? <CloseIcon /> : <MenuIcon />}<span>{menu ? "Close" : "Menu"}</span></button>
 
       {search && createPortal(
         <div className="so" role="dialog" aria-modal="true" aria-label="Search" onMouseDown={(e) => { if (e.target === e.currentTarget) setSearch(false); }}>
@@ -132,10 +131,6 @@ export function HeaderControls() {
 
       {menu && createPortal(
         <div className="mo" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="mo__top">
-            <Link href="/" className="mo__brand" aria-label="Aba home" onClick={() => { closeAll(); }}><AbaLogo className="mo__logo" night mark /></Link>
-            <button type="button" className="mo__close" aria-label="Close menu" onClick={() => setMenu(false)}><CloseIcon /></button>
-          </div>
           <nav className="mo__nav" aria-label="Sections">
             {NAV.map((n) => (
               <a key={n.id} href={n.href} className={n.id === current ? "is-current" : ""} aria-current={n.id === current ? "location" : undefined}

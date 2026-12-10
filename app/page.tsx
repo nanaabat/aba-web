@@ -1,74 +1,175 @@
 import { ContactForm } from "./contact-form";
-import { GrowthCanvas } from "./growth-canvas";
+import { ArrowUpRight, Eyebrow, Plate, Rise } from "./motion";
+
+const beliefSpecs: [string, string][] = [
+  ["The natural world", "Gives rise to systems that grow, adapt, sustain life, and make other things possible"],
+  ["A tree", "Shelter, material, nourishment, and an environment for new life"],
+  ["Living things", "Learn, evolve, and create conditions for what comes next"],
+  ["What we create", "Should do the same"],
+];
+
+const believeSpecs: [string, string][] = [
+  ["Inspired by", "The principles of the natural world"],
+  ["Aba researches", "Technologies that learn, adapt, and evolve"],
+  ["Alongside", "The people and environments they serve"],
+  ["Technology should", "Create new possibilities and multiply human ingenuity"],
+];
+
+const principleSpecs: [string, string][] = [
+  ["This guides", "Our research"],
+  ["This guides", "Our products"],
+  ["This guides", "Our engineering decisions"],
+  ["This guides", "What we choose not to build"],
+];
+
+function Specs({ rows }: { rows: [string, string][] }) {
+  return (
+    <dl className="specs">
+      {rows.map(([label, value]) => (
+        <div className="spec" key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Showcase({
+  id,
+  titleId,
+  image,
+  tone,
+  name,
+  eyebrow,
+  title,
+  body,
+  cta,
+  href,
+  rows,
+}: {
+  id: string;
+  titleId: string;
+  image: string;
+  tone: string;
+  name: string;
+  eyebrow: string;
+  title: string;
+  body: string[];
+  cta: string;
+  href: string;
+  rows: [string, string][];
+}) {
+  return (
+    <section className="showcase" id={id} aria-labelledby={titleId}>
+      <Plate src={image} tone={tone} name={name} />
+      <div className="showcase__grid">
+        <div className="showcase__copy">
+          <div className="showcase__lead">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <div className="showcase__text">
+              <Rise as="h2" id={titleId} text={title} />
+              {body.map((paragraph) => (
+                <Rise key={paragraph} text={paragraph} />
+              ))}
+            </div>
+          </div>
+          <a className="btn-go" href={href}>
+            {cta}
+            <ArrowUpRight />
+          </a>
+        </div>
+        <Specs rows={rows} />
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <main id="main" className="aba-home">
-      {/* Founding belief: the central visual statement */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__text">
-          <p className="eyebrow">Our founding belief</p>
-          <h1 id="hero-title" className="hero__title">Creation should enable more creation.</h1>
-        </div>
-        <div className="panel panel--hero">
-          <GrowthCanvas name="hero" />
-          <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
-        </div>
-      </section>
-
-      <section className="block" id="belief" aria-labelledby="belief-title">
-        <div className="grid">
-          <div className="grid__label"><p className="index">01</p><p className="eyebrow">Founding belief</p></div>
-          <div className="grid__body">
-            <h2 id="belief-title" className="statement">Creation is not an endpoint. It is a beginning.</h2>
-            <div className="prose">
-              <p>The natural world gives rise to systems that grow, adapt, sustain life, and make other things possible. A tree becomes shelter, material, nourishment, and an environment for new life. Living things learn, evolve, and create conditions for what comes next.</p>
-              <p className="prose__strong">We believe the things we create should do the same.</p>
-            </div>
+    <main id="main">
+      <section className="hero-frame" aria-labelledby="hero-title">
+        <Plate src="/visuals/aba-hero.jpg" tone="#1a1c14" priority className="plate--hero">
+          <div className="hero__copy">
+            <Eyebrow>Our founding belief</Eyebrow>
+            <Rise as="h1" id="hero-title" className="hero__title" text="Creation should enable more creation." />
           </div>
+          <a className="hero-card" href="#belief">
+            <img className="hero-card__img" src="/visuals/aba-story.jpg" alt="" />
+            <span className="hero-card__body">
+              <span className="hero-card__title">Creation is not an endpoint. It is a beginning.</span>
+              <span className="hero-card__go" aria-hidden="true">
+                <ArrowUpRight />
+              </span>
+            </span>
+          </a>
+        </Plate>
+      </section>
+
+      <section className="mission-band" id="mission" aria-labelledby="mission-title">
+        <Eyebrow as="h2" id="mission-title">Our mission</Eyebrow>
+        <div className="mission-band__body">
+          <Rise text="To build intelligent systems that expand the possibilities of creation." />
         </div>
       </section>
 
-      <section className="mission" id="mission" aria-labelledby="mission-title">
-        <div className="mission__card">
-        <div className="mission__inner">
-          <p className="eyebrow"><span className="index index--inline">02</span> Our mission</p>
-          <h2 className="mission__text" id="mission-title">To build intelligent systems that expand the possibilities of creation.</h2>
-        </div>
-        <div className="mission__rule" aria-hidden="true"><GrowthCanvas name="line" className="growth growth--line" /></div>
-        </div>
-      </section>
+      <Showcase
+        id="belief"
+        titleId="belief-title"
+        image="/visuals/aba-belief.jpg"
+        tone="#1c2420"
+        name="Belief"
+        eyebrow="Founding belief"
+        title="Creation is not an endpoint. It is a beginning."
+        body={[
+          "The natural world gives rise to systems that grow, adapt, sustain life, and make other things possible. A tree becomes shelter, material, nourishment, and an environment for new life. Living things learn, evolve, and create conditions for what comes next.",
+          "We believe the things we create should do the same.",
+        ]}
+        cta="What we believe"
+        href="#believe"
+        rows={beliefSpecs}
+      />
 
-      <section className="block" id="believe" aria-labelledby="believe-title">
-        <div className="grid">
-          <div className="grid__label"><p className="index">03</p><p className="eyebrow" id="believe-title">What we believe</p></div>
-          <div className="grid__body">
-            <p className="lede">Inspired by the principles of the natural world, Aba researches and builds technologies that learn, adapt, and evolve alongside the people and environments they serve.</p>
-            <div className="prose prose--narrow">
-              <p>We believe technology should do more than solve problems or perform tasks. It should create new possibilities, multiply human ingenuity, and enable people and the world around them to flourish.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Showcase
+        id="believe"
+        titleId="believe-title"
+        image="/visuals/aba-believe.jpg"
+        tone="#141816"
+        name="Beliefs"
+        eyebrow="What we believe"
+        title="Inspired by the principles of the natural world, Aba researches and builds technologies that learn, adapt, and evolve alongside the people and environments they serve."
+        body={[
+          "We believe technology should do more than solve problems or perform tasks. It should create new possibilities, multiply human ingenuity, and enable people and the world around them to flourish.",
+        ]}
+        cta="Our principle"
+        href="#principle"
+        rows={believeSpecs}
+      />
 
-      <section className="closing" id="principle" aria-labelledby="principle-title">
-        <div className="panel panel--closing">
-          <GrowthCanvas name="closing" />
-          <div className="panel__content panel__content--closing">
-            <p className="eyebrow eyebrow--light"><span className="index index--inline">04</span> Our principle</p>
-            <h2 id="principle-title" className="display display--closing">What we create should make more possible than what existed before it.</h2>
-            <p className="closing__sub">This guides our research, our products, our engineering decisions, and what we choose not to build.</p>
-          </div>
-        </div>
-      </section>
+      <Showcase
+        id="principle"
+        titleId="principle-title"
+        image="/visuals/aba-principle.jpg"
+        tone="#16140f"
+        name="Principle"
+        eyebrow="Our principle"
+        title="What we create should make more possible than what existed before it."
+        body={["This guides our research, our products, our engineering decisions, and what we choose not to build."]}
+        cta="Contact"
+        href="#contact"
+        rows={principleSpecs}
+      />
 
-      <section className="block block--contact" id="contact" aria-labelledby="contact-title">
-        <div className="grid">
-          <div className="grid__label"><p className="index">05</p><p className="eyebrow">Contact</p></div>
-          <div className="grid__body">
-            <h2 id="contact-title" className="statement statement--sm">Write to Aba.</h2>
-            <ContactForm />
-          </div>
+      <section className="contact-band" id="contact" aria-labelledby="contact-title">
+        <div className="contact-band__intro">
+          <Eyebrow>Contact</Eyebrow>
+          <Rise as="h2" id="contact-title" className="contact-band__title" text="Write to Aba." />
+        </div>
+        <div className="rule-ticks" aria-hidden="true">
+          <span /><span />
+        </div>
+        <div className="contact-band__form">
+          <ContactForm />
         </div>
       </section>
     </main>

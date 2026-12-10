@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { AbaLogo } from "./logo";
 import { HeaderControls } from "./header-controls";
 import "./globals.css";
 
@@ -25,27 +24,60 @@ export const metadata: Metadata = {
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
-export const viewport: Viewport = { themeColor: "#f4f2ec", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#070707", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preload" href="/fonts/inter-opsz-wght.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/rethink-sans.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <header className="nav" id="top">
           <div className="nav__inner">
-            <Link href="/" className="brand" aria-label="Aba home"><AbaLogo className="brand__logo" mark /></Link>
+            <span className="ticks" aria-hidden="true"><i /><i /><i /><i /></span>
+            <Link href="/" className="brand" aria-label="Aba home">
+              <img className="brand__word" src="/brand/wordmark-light.svg" alt="" />
+            </Link>
+            <span className="nav__rule" aria-hidden="true" />
             <HeaderControls />
           </div>
         </header>
         {children}
         <footer className="foot">
-          <div className="foot__inner">
-            <p className="foot__line">Creation should enable more creation.</p>
-            <p className="foot__legal">© 2026 Aba HQ, Inc.</p>
+          <div className="foot__cols">
+            <div className="foot__col">
+              <h3>Sections</h3>
+              <ul>
+                <li><a href="/#top">Home</a></li>
+                <li><a href="/#belief">Belief</a></li>
+                <li><a href="/#mission">Mission</a></li>
+                <li><a href="/#believe">What we believe</a></li>
+                <li><a href="/#principle">Principle</a></li>
+                <li><a href="/#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div className="foot__col">
+              <h3>Account</h3>
+              <ul>
+                <li><Link href="/signup">Sign up</Link></li>
+                <li><Link href="/signin">Sign in</Link></li>
+              </ul>
+            </div>
+            <div className="foot__col">
+              <h3>Contact</h3>
+              <ul>
+                <li><a href="mailto:hello@abaxvi.com">hello@abaxvi.com</a></li>
+              </ul>
+            </div>
+          </div>
+          <img className="foot__mark" src="/brand/wordmark-light.svg" alt="" />
+          <div className="foot__bar">
+            <span>© 2026 Aba HQ, Inc.</span>
+            <span>Creation should enable more creation.</span>
           </div>
         </footer>
       </body>
