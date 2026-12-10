@@ -95,6 +95,8 @@ export function Plate({
   name,
   priority = false,
   video,
+  sources,
+  lazy = false,
   children,
   className = "",
 }: {
@@ -103,18 +105,23 @@ export function Plate({
   name?: string;
   priority?: boolean;
   video?: { webm: string; mp4: string };
+  sources?: { avif?: string; webp?: string };
+  /** Below-the-fold loops start only once the frame is on screen. */
+  lazy?: boolean;
   children?: React.ReactNode;
   className?: string;
 }) {
   const { ref, on } = useInView<HTMLDivElement>(0.28);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoOn, setVideoOn] = useState(Boolean(video));
+  const playNow = videoOn && (!lazy || on);
   useEffect(() => {
     if (!video) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVideoOn(false);
       return;
     }
+    if (!playNow) return;
     const v = videoRef.current;
     if (!v) return;
     let cancel = false;
@@ -122,17 +129,21 @@ export function Plate({
       if (cancel) return;
       v.play().catch(() => setVideoOn(false));
     };
-    if (document.readyState === "complete") {
+    if (lazy || document.readyState === "complete") {
       const id = window.setTimeout(start, 0);
       return () => { cancel = true; window.clearTimeout(id); };
     }
     window.addEventListener("load", start, { once: true });
     return () => { cancel = true; window.removeEventListener("load", start); };
-  }, [video]);
+  }, [video, playNow, lazy]);
   return (
     <div ref={ref} className={`plate ${className}`} data-on={on ? "" : undefined} style={{ background: tone }}>
-      <img className="plate__img" src={src} alt="" fetchPriority={priority ? "high" : "auto"} decoding={priority ? "sync" : "async"} />
-      {video && videoOn ? (
+      <picture className="plate__still">
+        {sources?.avif ? <source type="image/avif" srcSet={sources.avif} /> : null}
+        {sources?.webp ? <source type="image/webp" srcSet={sources.webp} /> : null}
+        <img className="plate__img" src={sources?.webp ?? src} alt="" fetchPriority={priority ? "high" : "low"} decoding={priority ? "sync" : "async"} loading={priority ? "eager" : "lazy"} />
+      </picture>
+      {video && playNow ? (
         <video
           ref={videoRef}
           className="plate__video"
@@ -140,7 +151,7 @@ export function Plate({
           loop
           playsInline
           preload="none"
-          poster={src}
+          poster={sources?.webp ?? src}
           aria-hidden="true"
           onError={() => setVideoOn(false)}
         >

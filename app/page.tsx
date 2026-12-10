@@ -41,6 +41,8 @@ function Showcase({
   image,
   tone,
   name,
+  video,
+  sources,
   eyebrow,
   title,
   body,
@@ -53,6 +55,8 @@ function Showcase({
   image: string;
   tone: string;
   name: string;
+  video?: { webm: string; mp4: string };
+  sources?: { avif?: string; webp?: string };
   eyebrow: string;
   title: string;
   body: string[];
@@ -62,7 +66,7 @@ function Showcase({
 }) {
   return (
     <section className="showcase" id={id} aria-labelledby={titleId}>
-      <Plate src={image} tone={tone} name={name} />
+      <Plate src={image} tone={tone} name={name} video={video} sources={sources} lazy={Boolean(video)} />
       <div className="showcase__grid">
         <div className="showcase__copy">
           <div className="showcase__lead">
@@ -122,8 +126,10 @@ export default function Home() {
       <Showcase
         id="belief"
         titleId="belief-title"
-        image="/visuals/aba-arm.jpg"
-        tone="#101214"
+        image="/visuals/aba-arm.webp"
+        sources={{ avif: "/visuals/aba-arm.avif", webp: "/visuals/aba-arm.webp" }}
+        video={{ webm: "/visuals/aba-arm.webm", mp4: "/visuals/aba-arm.mp4" }}
+        tone="#070707"
         name="Belief"
         eyebrow="Founding belief"
         title="Creation is not an endpoint. It is a beginning."
@@ -139,8 +145,10 @@ export default function Home() {
       <Showcase
         id="believe"
         titleId="believe-title"
-        image="/visuals/aba-board.jpg"
-        tone="#121418"
+        image="/visuals/aba-board.webp"
+        sources={{ avif: "/visuals/aba-board.avif", webp: "/visuals/aba-board.webp" }}
+        video={{ webm: "/visuals/aba-board.webm", mp4: "/visuals/aba-board.mp4" }}
+        tone="#070707"
         name="Beliefs"
         eyebrow="What we believe"
         title="Inspired by the work of making, Aba researches and builds technologies that learn, adapt, and evolve alongside the people and places they serve."
@@ -155,8 +163,10 @@ export default function Home() {
       <Showcase
         id="principle"
         titleId="principle-title"
-        image="/visuals/aba-structure.jpg"
-        tone="#101216"
+        image="/visuals/aba-steel.webp"
+        sources={{ avif: "/visuals/aba-steel.avif", webp: "/visuals/aba-steel.webp" }}
+        video={{ webm: "/visuals/aba-steel.webm", mp4: "/visuals/aba-steel.mp4" }}
+        tone="#070707"
         name="Principle"
         eyebrow="Our principle"
         title="What we create should make more possible than what existed before it."

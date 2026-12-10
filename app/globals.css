@@ -125,6 +125,7 @@ html:not(.js) .rise__clip>span{transform:none}
 /* Frames */
 .plate{position:relative;isolation:isolate;overflow:hidden;height:70svh;min-height:420px;background:#58666f}
 .plate--hero{height:100svh;min-height:560px}
+.plate__still{position:absolute;inset:0}
 .plate__img,.plate__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plate__img{transform:scale(1.06)}
 .plate__video{z-index:1}
