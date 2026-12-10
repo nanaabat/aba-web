@@ -1,0 +1,56 @@
+/* Keep the Aba page styles off this preview, including the menu that portals to body. */
+body:has(.esi-preview) {
+  display: block;
+  min-height: 100%;
+  color-scheme: light;
+  --esi-font-sans: var(--esi-font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --esi-font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+  --esi-bg: #ffffff;
+  --esi-surface: #f4f4f5;
+  --esi-surface-elevated: #ebebec;
+  --esi-border: #d4d4d8;
+  --esi-text: #141414;
+  --esi-text-muted: #52525b;
+  --esi-brand: #141414;
+  --esi-brand-hover: #000000;
+  --esi-brand-active: #27272a;
+  --esi-accent: #141414;
+  --esi-accent-hover: #27272a;
+  --esi-on-accent: #ffffff;
+  background: var(--esi-bg);
+  color: var(--esi-text);
+  font-family: var(--esi-font-sans), system-ui, sans-serif;
+}
+
+html:has(.esi-preview) {
+  scroll-behavior: auto;
+}
+
+.esi-preview :where(img, svg, canvas, video) {
+  max-width: none;
+}
+
+.esi-preview .min-h-screen { min-height: 100svh; }
+.esi-preview .relative { position: relative; }
+.esi-preview .z-10 { z-index: 10; }
+.esi-preview .inline-flex { display: inline-flex; }
+.esi-preview .flex { display: flex; }
+.esi-preview .items-center { align-items: center; }
+.esi-preview .justify-center { justify-content: center; }
+.esi-preview .shrink-0 { flex-shrink: 0; }
+.esi-preview .gap-2\.5 { gap: 0.625rem; }
+.esi-preview .mt-8 { margin-top: 2rem; }
+.esi-preview .px-6 { padding-inline: 1.5rem; }
+.esi-preview .py-16 { padding-block: 4rem; }
+.esi-preview .min-h-\[50vh\] { min-height: 50vh; }
+.esi-preview .min-h-\[90vh\] { min-height: 90vh; }
+.esi-preview .font-mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.esi-preview .uppercase { text-transform: uppercase; }
+.esi-preview .text-\[10px\] { font-size: 10px; }
+.esi-preview .tracking-\[0\.28em\] { letter-spacing: 0.28em; }
+.esi-preview .text-\[var\(--esi-text-muted\)\] { color: var(--esi-text-muted); }
+.esi-preview .drop-shadow-2xl { filter: drop-shadow(0 25px 25px rgb(0 0 0 / 0.15)); }
+
+@media (min-width: 768px) {
+  .esi-preview .md\:px-10 { padding-inline: 2.5rem; }
+}

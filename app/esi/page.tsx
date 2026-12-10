@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EsiOsPage } from "./esi-os-page";
+import { AbaLanding } from "@esi/components/landing-aba/AbaLanding";
 
 export const metadata: Metadata = {
   title: { absolute: "Esi" },
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Temporary preview of the Esi homepage. Remove this route before merging to abaxvi.com. */
+/** Temporary preview of the live esixvv.com landing. Remove this route before merging to abaxvi.com. */
 export default function EsiPreviewPage() {
-  return <EsiOsPage />;
+  return <AbaLanding theme="light" chrome="doud" voice="esi-os" />;
 }
