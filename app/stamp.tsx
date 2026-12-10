@@ -18,19 +18,24 @@ function readStamp(): Parts {
 }
 
 /** Corner date, set on the client so a static page still shows today. */
-export function Stamp({ place = "header" }: { place?: "header" | "hero" }) {
+export function Stamp() {
   const [parts, setParts] = useState<Parts | null>(null);
   useEffect(() => { setParts(readStamp()); }, []);
   return (
-    <p className={`stamp stamp--${place}`}>
+    <p className="stamp">
       {parts ? (
         <time dateTime={parts.iso}>
           <span>{parts.wd}</span>
           <span className="stamp__dash" aria-hidden="true">—</span>
           <span>{parts.rest}</span>
-          <span className="stamp__year">{parts.year}</span>
         </time>
       ) : <span className="stamp__ghost">—</span>}
     </p>
   );
+}
+
+export function YearMark() {
+  const [year, setYear] = useState("");
+  useEffect(() => { setYear(readStamp().year); }, []);
+  return <p className="yearmark">{year || "——"}</p>;
 }

@@ -1,21 +1,26 @@
 import { ContactForm } from "./contact-form";
-import { Instrument, Scope, WireCube } from "./instrument";
-import { Stamp } from "./stamp";
+import { CornerIndex, IndexBoard, OrbitCube, ToolRail } from "./stage";
+import { Wordmark } from "./wordmark";
 
 export default function Home() {
   return (
     <main id="main" className="aba-home">
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__text">
-          <Stamp place="hero" />
-          <p className="eyebrow">Our founding belief</p>
-          <h1 id="hero-title" className="hero__title">Creation should enable more creation.</h1>
-          <div className="ticks" aria-hidden="true" />
-          <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
+      <section className="stage" aria-labelledby="hero-title">
+        <ToolRail />
+        <div className="stage__center">
+          <OrbitCube />
         </div>
-        <div className="panel panel--hero">
-          <Instrument />
+        <IndexBoard />
+        <div className="stage__foot">
+          <Wordmark />
+          <CornerIndex flow />
         </div>
+      </section>
+
+      <section className="lead" aria-labelledby="hero-title">
+        <p className="eyebrow">Our founding belief</p>
+        <h1 id="hero-title" className="hero__title">Creation should enable more creation.</h1>
+        <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
       </section>
 
       <section className="block" id="belief" aria-labelledby="belief-title">
@@ -37,7 +42,6 @@ export default function Home() {
             <p className="eyebrow"><span className="index index--inline">02</span> Our mission</p>
             <h2 className="mission__text" id="mission-title">To build intelligent systems that expand the possibilities of creation.</h2>
           </div>
-          <div className="mission__rule" aria-hidden="true"><Scope tone="plot" /></div>
         </div>
       </section>
 
@@ -54,16 +58,11 @@ export default function Home() {
       </section>
 
       <section className="closing" id="principle" aria-labelledby="principle-title">
-        <div className="panel panel--closing">
-          <WireCube />
-          <div className="panel__content panel__content--closing">
-            <p className="eyebrow eyebrow--light"><span className="index index--inline">04</span> Our principle</p>
+        <div className="grid">
+          <div className="grid__label"><p className="index">04</p><p className="eyebrow">Our principle</p></div>
+          <div className="grid__body">
             <h2 id="principle-title" className="display display--closing">What we create should make more possible than what existed before it.</h2>
             <p className="closing__sub">This guides our research, our products, our engineering decisions, and what we choose not to build.</p>
-          </div>
-          <div className="panel__screen" aria-hidden="true">
-            <Scope tone="crt" />
-            <span className="panel__screen-tag">Trace</span>
           </div>
         </div>
       </section>

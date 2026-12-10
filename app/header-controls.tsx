@@ -5,7 +5,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AbaLogo } from "./logo";
 
 const NAV = [
   { id: "top", label: "Home", href: "/#top", idx: "00" },
@@ -138,7 +137,7 @@ export function HeaderControls() {
       {menu && createPortal(
         <div className="mo" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mo__top">
-            <Link href="/" className="mo__brand" aria-label="Aba home" onClick={() => { closeAll(); }}><AbaLogo className="mo__logo" night mark /></Link>
+            <Link href="/" className="aba-box mo__brand" aria-label="Aba home" onClick={() => { closeAll(); }}><span>A</span><span>B</span><span>A</span><i aria-hidden="true" /></Link>
             <button type="button" className="mo__close" aria-label="Close menu" onClick={() => setMenu(false)}><CloseIcon /></button>
           </div>
           <nav className="mo__nav" aria-label="Sections">
