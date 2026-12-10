@@ -4,7 +4,7 @@ import { Eyebrow, Plate } from "./motion";
 export default function NotFound() {
   return (
     <main id="main" className="not-found">
-      <Plate src="/visuals/aba-story.jpg" tone="#1a1814" className="plate--hero">
+      <Plate src="/visuals/aba-cnc.jpg" tone="#141618" className="plate--hero">
         <div className="not-found__copy">
           <Eyebrow>404</Eyebrow>
           <h1 id="nf-title" className="not-found__title">Nothing has grown here yet.</h1>
