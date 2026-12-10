@@ -107,21 +107,39 @@ export function Plate({
   className?: string;
 }) {
   const { ref, on } = useInView<HTMLDivElement>(0.28);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [videoOn, setVideoOn] = useState(Boolean(video));
   useEffect(() => {
     if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setVideoOn(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVideoOn(false);
+      return;
+    }
+    const v = videoRef.current;
+    if (!v) return;
+    let cancel = false;
+    const start = () => {
+      if (cancel) return;
+      v.play().catch(() => setVideoOn(false));
+    };
+    if (document.readyState === "complete") {
+      const id = window.setTimeout(start, 0);
+      return () => { cancel = true; window.clearTimeout(id); };
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => { cancel = true; window.removeEventListener("load", start); };
   }, [video]);
   return (
     <div ref={ref} className={`plate ${className}`} data-on={on ? "" : undefined} style={{ background: tone }}>
-      <img className="plate__img" src={src} alt="" fetchPriority={priority ? "high" : "auto"} />
+      <img className="plate__img" src={src} alt="" fetchPriority={priority ? "high" : "auto"} decoding={priority ? "sync" : "async"} />
       {video && videoOn ? (
         <video
+          ref={videoRef}
           className="plate__video"
-          autoPlay
           muted
           loop
           playsInline
+          preload="none"
           poster={src}
           aria-hidden="true"
           onError={() => setVideoOn(false)}

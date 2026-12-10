@@ -2,16 +2,16 @@ import { ContactForm } from "./contact-form";
 import { ArrowUpRight, Eyebrow, Plate, Rise } from "./motion";
 
 const beliefSpecs: [string, string][] = [
-  ["The natural world", "Gives rise to systems that grow, adapt, sustain life, and make other things possible"],
-  ["A tree", "Shelter, material, nourishment, and an environment for new life"],
-  ["Living things", "Learn, evolve, and create conditions for what comes next"],
+  ["The physical world", "Parts that are cut, fitted, and built to hold"],
+  ["A machined part", "Structure, mechanism, material, and the means for new work"],
+  ["Machines", "Learn a task, hold a tolerance, and create what comes next"],
   ["What we create", "Should do the same"],
 ];
 
 const believeSpecs: [string, string][] = [
-  ["Inspired by", "The principles of the natural world"],
+  ["Inspired by", "The work of making in the physical world"],
   ["Aba researches", "Technologies that learn, adapt, and evolve"],
-  ["Alongside", "The people and environments they serve"],
+  ["Alongside", "The people and places they serve"],
   ["Technology should", "Create new possibilities and multiply human ingenuity"],
 ];
 
@@ -101,7 +101,7 @@ export default function Home() {
             <Rise as="h1" id="hero-title" className="hero__title" text="Creation should enable more creation." />
           </div>
           <a className="hero-card" href="#belief">
-            <img className="hero-card__img" src="/visuals/aba-story.jpg" alt="" />
+            <img className="hero-card__img" src="/visuals/aba-part.jpg" alt="" />
             <span className="hero-card__body">
               <span className="hero-card__title">Creation is not an endpoint. It is a beginning.</span>
               <span className="hero-card__go" aria-hidden="true">
@@ -128,7 +128,7 @@ export default function Home() {
         eyebrow="Founding belief"
         title="Creation is not an endpoint. It is a beginning."
         body={[
-          "The natural world gives rise to systems that grow, adapt, sustain life, and make other things possible. A tree becomes shelter, material, nourishment, and an environment for new life. Living things learn, evolve, and create conditions for what comes next.",
+          "Making in the physical world gives rise to parts that are cut, fitted, and built to hold, and that make other things possible. A machined part becomes structure, mechanism, material, and the means for new work. Machines learn a task, hold a tolerance, and create conditions for what comes next.",
           "We believe the things we create should do the same.",
         ]}
         cta="What we believe"
@@ -143,7 +143,7 @@ export default function Home() {
         tone="#121418"
         name="Beliefs"
         eyebrow="What we believe"
-        title="Inspired by the principles of the natural world, Aba researches and builds technologies that learn, adapt, and evolve alongside the people and environments they serve."
+        title="Inspired by the work of making, Aba researches and builds technologies that learn, adapt, and evolve alongside the people and places they serve."
         body={[
           "We believe technology should do more than solve problems or perform tasks. It should create new possibilities, multiply human ingenuity, and enable people and the world around them to flourish.",
         ]}

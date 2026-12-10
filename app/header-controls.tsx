@@ -85,7 +85,7 @@ export function HeaderControls() {
   const results = useMemo(() => {
     const t = q.trim().toLowerCase();
     if (!t) return index.map((h) => ({ ...h, snip: h.text.slice(0, 110) }));
-    // each word matches on a loose stem, so "nature" finds "natural" and "creating" finds "creation"
+    // each word matches on a loose stem, so "making" finds "make" and "creating" finds "creation"
     const stems = t.split(/\s+/).map((w) => (w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w));
     return index.filter((h) => { const hay = (h.title + " " + h.text).toLowerCase(); return stems.every((w) => hay.includes(w)); }).map((h) => {
       const i = Math.max(0, h.text.toLowerCase().indexOf(stems[0]) - 40);
