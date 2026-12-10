@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { AbaLogo } from "./logo";
 import { HeaderControls } from "./header-controls";
+import { Stamp } from "./stamp";
 import "./globals.css";
 
 const title = "Aba. Creation should enable more creation.";
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
-export const viewport: Viewport = { themeColor: "#f4f2ec", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#e4e2db", colorScheme: "light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -34,10 +35,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" href="/fonts/inter-opsz-wght.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
+        <div className="floor" aria-hidden="true"><div className="floor__plane" /></div>
         <a className="skip" href="#main">Skip to content</a>
         <header className="nav" id="top">
           <div className="nav__inner">
             <Link href="/" className="brand" aria-label="Aba home"><AbaLogo className="brand__logo" mark /></Link>
+            <Stamp place="header" />
             <HeaderControls />
           </div>
         </header>

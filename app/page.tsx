@@ -1,18 +1,20 @@
 import { ContactForm } from "./contact-form";
-import { GrowthCanvas } from "./growth-canvas";
+import { Instrument, Scope, WireCube } from "./instrument";
+import { Stamp } from "./stamp";
 
 export default function Home() {
   return (
     <main id="main" className="aba-home">
-      {/* Founding belief: the central visual statement */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__text">
+          <Stamp place="hero" />
           <p className="eyebrow">Our founding belief</p>
           <h1 id="hero-title" className="hero__title">Creation should enable more creation.</h1>
+          <div className="ticks" aria-hidden="true" />
+          <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
         </div>
         <div className="panel panel--hero">
-          <GrowthCanvas name="hero" />
-          <a className="panel__cue" href="#belief">Continue <span aria-hidden="true">↓</span></a>
+          <Instrument />
         </div>
       </section>
 
@@ -31,11 +33,11 @@ export default function Home() {
 
       <section className="mission" id="mission" aria-labelledby="mission-title">
         <div className="mission__card">
-        <div className="mission__inner">
-          <p className="eyebrow"><span className="index index--inline">02</span> Our mission</p>
-          <h2 className="mission__text" id="mission-title">To build intelligent systems that expand the possibilities of creation.</h2>
-        </div>
-        <div className="mission__rule" aria-hidden="true"><GrowthCanvas name="line" className="growth growth--line" /></div>
+          <div className="mission__inner">
+            <p className="eyebrow"><span className="index index--inline">02</span> Our mission</p>
+            <h2 className="mission__text" id="mission-title">To build intelligent systems that expand the possibilities of creation.</h2>
+          </div>
+          <div className="mission__rule" aria-hidden="true"><Scope tone="plot" /></div>
         </div>
       </section>
 
@@ -53,11 +55,15 @@ export default function Home() {
 
       <section className="closing" id="principle" aria-labelledby="principle-title">
         <div className="panel panel--closing">
-          <GrowthCanvas name="closing" />
+          <WireCube />
           <div className="panel__content panel__content--closing">
             <p className="eyebrow eyebrow--light"><span className="index index--inline">04</span> Our principle</p>
             <h2 id="principle-title" className="display display--closing">What we create should make more possible than what existed before it.</h2>
             <p className="closing__sub">This guides our research, our products, our engineering decisions, and what we choose not to build.</p>
+          </div>
+          <div className="panel__screen" aria-hidden="true">
+            <Scope tone="crt" />
+            <span className="panel__screen-tag">Trace</span>
           </div>
         </div>
       </section>

@@ -8,22 +8,22 @@ import { createPortal } from "react-dom";
 import { AbaLogo } from "./logo";
 
 const NAV = [
-  { id: "top", label: "Home", href: "/#top" },
-  { id: "belief", label: "Belief", href: "/#belief" },
-  { id: "mission", label: "Mission", href: "/#mission" },
-  { id: "believe", label: "What we believe", href: "/#believe" },
-  { id: "principle", label: "Principle", href: "/#principle" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "top", label: "Home", href: "/#top", idx: "00" },
+  { id: "belief", label: "Belief", href: "/#belief", idx: "01" },
+  { id: "mission", label: "Mission", href: "/#mission", idx: "02" },
+  { id: "believe", label: "What we believe", href: "/#believe", idx: "03" },
+  { id: "principle", label: "Principle", href: "/#principle", idx: "04" },
+  { id: "contact", label: "Contact", href: "/#contact", idx: "05" },
 ];
 
 function Chevron() {
   return <svg className="hc__chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 function SearchIcon() {
-  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M15.5 15.5L20 20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M15.5 15.5L20 20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
 }
 function MenuIcon() {
-  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
 }
 function CloseIcon() {
   return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>;
@@ -85,12 +85,17 @@ export function HeaderControls() {
 
   const results = useMemo(() => {
     const t = q.trim().toLowerCase();
-    if (!t) return index.map((h) => ({ ...h, snip: h.text.slice(0, 110) }));
+    const clip = (text: string, start: number) => {
+      const raw = text.slice(start, start + 110).trim();
+      const cut = raw.length > 96 ? raw.slice(0, raw.lastIndexOf(" ") > 40 ? raw.lastIndexOf(" ") : 96) : raw;
+      return (start > 0 ? "…" : "") + cut;
+    };
+    if (!t) return index.map((h) => ({ ...h, snip: clip(h.text, 0) }));
     // each word matches on a loose stem, so "nature" finds "natural" and "creating" finds "creation"
     const stems = t.split(/\s+/).map((w) => (w.length > 4 ? w.slice(0, Math.max(4, w.length - 2)) : w));
     return index.filter((h) => { const hay = (h.title + " " + h.text).toLowerCase(); return stems.every((w) => hay.includes(w)); }).map((h) => {
       const i = Math.max(0, h.text.toLowerCase().indexOf(stems[0]) - 40);
-      return { ...h, snip: (i > 0 ? "…" : "") + h.text.slice(i, i + 120) };
+      return { ...h, snip: clip(h.text, i) };
     });
   }, [q, index]);
 
@@ -139,9 +144,9 @@ export function HeaderControls() {
           <nav className="mo__nav" aria-label="Sections">
             {NAV.map((n) => (
               <a key={n.id} href={n.href} className={n.id === current ? "is-current" : ""} aria-current={n.id === current ? "location" : undefined}
-                onClick={(e) => { e.preventDefault(); go(n.id); }}>{n.label}</a>
+                onClick={(e) => { e.preventDefault(); go(n.id); }}><span className="mo__idx">{n.idx}</span><span>{n.label}</span></a>
             ))}
-            <Link href="/signup" onClick={() => closeAll()}>Join us</Link>
+            <Link href="/signup" className="mo__join" onClick={() => closeAll()}>Join us</Link>
           </nav>
           <div className="mo__foot">
             <a href="mailto:hello@abaxvi.com">hello@abaxvi.com</a>
