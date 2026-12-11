@@ -14,6 +14,16 @@ export const PHYSICAL_OS = {
   copyright: "© 2026 Esi",
 } as const;
 
+/** esixvv.com menu and footer. No Doud, no OOO. */
+export const ESI_OS_NAV = [
+  { label: "Home", href: "https://esixvv.com/" },
+  { label: "Cars", href: "#esi-car" },
+  { label: "Engines", href: "#esi-engine" },
+  { label: "Planes", href: "#esi-plane" },
+  { label: "Robots", href: "#esi-robot" },
+  { label: "Contact", href: "https://esixvv.com/contact-sales" },
+] as const;
+
 export type LandingVoice = "doud" | "esi-os";
 
 export function isEsixvvHost(host: string | null | undefined): boolean {
