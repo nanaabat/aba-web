@@ -17,10 +17,9 @@ export const PHYSICAL_OS = {
 /** esixvv.com menu and footer. No Doud, no OOO. */
 export const ESI_OS_NAV = [
   { label: "Home", href: "https://esixvv.com/" },
-  { label: "Cars", href: "#esi-car" },
-  { label: "Engines", href: "#esi-engine" },
-  { label: "Planes", href: "#esi-plane" },
-  { label: "Robots", href: "#esi-robot" },
+  { label: "The system", href: "#esi-system" },
+  { label: "How it runs", href: "#esi-runs" },
+  { label: "What it does", href: "#esi-does" },
   { label: "Contact", href: "https://esixvv.com/contact-sales" },
 ] as const;
 

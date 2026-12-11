@@ -29,7 +29,7 @@ const inter = Inter({
 
 export default function EsiPreviewLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`esi-preview ${inter.variable}`} data-esi-theme="light" data-site-mark="doud">
+    <div className={`esi-preview ${inter.variable}`} data-esi-theme="light" data-site-mark="esi">
       <EsiBodyFont className={inter.variable} />
       {children}
     </div>
