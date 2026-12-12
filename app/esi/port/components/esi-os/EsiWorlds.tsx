@@ -58,10 +58,10 @@ export function EsiWorlds() {
           <p>{PHYSICAL_OS.line}</p>
         </div>
         <div className="esi-step__actions">
-          <Link href="https://esixvv.com/contact-sales" className="esi-step__btn">
+          <Link href="https://esixvv.com/book" className="esi-step__btn">
             Book a time
           </Link>
-          <Link href="https://esixvv.com/begin" className="esi-step__btn esi-step__btn--solid">
+          <Link href="https://esixvv.com/start" className="esi-step__btn esi-step__btn--solid">
             Join
           </Link>
         </div>

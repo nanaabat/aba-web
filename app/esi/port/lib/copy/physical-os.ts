@@ -20,7 +20,7 @@ export const ESI_OS_NAV = [
   { label: "The system", href: "#esi-system" },
   { label: "How it runs", href: "#esi-runs" },
   { label: "What it does", href: "#esi-does" },
-  { label: "Contact", href: "https://esixvv.com/contact-sales" },
+  { label: "Contact", href: "https://esixvv.com/book" },
 ] as const;
 
 export type LandingVoice = "doud" | "esi-os";
