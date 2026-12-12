@@ -1,0 +1,346 @@
+/**
+ * Tools film. One guitar, then two versions beside Doud.
+ * Stroke weight stays on the SVG (1.35 / 0.9). This file does not thicken it.
+ * Shrunk computers match the small desktop above: about 280px (that frame is min(38%, 300px)).
+ */
+
+.esi-landing__film--verse {
+  padding: 0;
+  background: transparent;
+  color: var(--esi-text);
+}
+
+.esi-vf-track {
+  position: relative;
+  height: max(340vh, calc(100svh + 220vh));
+}
+
+.esi-landing__film--verse.is-still .esi-vf-track {
+  height: auto;
+}
+
+.esi-vf-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  padding: calc(var(--esi-header-h, 4.5rem) + 1.5rem) 1.25rem 1.25rem;
+  box-sizing: border-box;
+  background: transparent;
+  overflow: hidden;
+}
+
+.esi-landing__film--verse.is-still .esi-vf-sticky {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.esi-vf-headline,
+.esi-vf-close {
+  margin: 0;
+  max-width: 36rem;
+  padding: 0;
+  text-align: center;
+  color: var(--esi-text);
+  font-family: var(--esi-font-sans), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.esi-vf-headline {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+}
+
+.esi-vf-close {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--esi-text-muted, var(--esi-text));
+}
+
+.esi-vf-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  width: min(100%, 1040px);
+}
+
+.esi-vf-switch,
+.esi-vf-stage > .esi-vf-finale {
+  grid-area: 1 / 1;
+}
+
+.esi-vf-switch {
+  width: 100%;
+  opacity: calc(1 - var(--vf-finale, 0));
+}
+
+.esi-vf-switch .esi-vf-machine.esi-fc-stage,
+.esi-vf-still__beat .esi-vf-machine.esi-fc-stage {
+  width: 100%;
+  height: min(52vh, 480px);
+  margin: 0;
+}
+
+.esi-landing__film--verse .esi-vf-machine.esi-fc-stage {
+  width: min(100%, 1040px);
+  height: auto;
+}
+
+.esi-landing__film--verse .esi-fc-grid-desktop {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+}
+
+.esi-landing__film--verse .esi-fc-grid-desktop__monitor {
+  width: 100%;
+  max-width: 1040px;
+  transform: none;
+}
+
+.esi-vf-machine .esi-fc-grid-desktop__grid {
+  opacity: 0;
+}
+
+.esi-landing__film--verse .esi-fc-grid-desktop__screen {
+  overflow: hidden;
+}
+
+.esi-preview[data-esi-theme="light"] .esi-landing__film--verse .esi-fc-grid-desktop__screen {
+  background: #f7f7f8;
+  color: #141414;
+}
+
+.esi-vf-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #141414;
+  background: transparent;
+}
+
+.esi-vf-screen > .esi-doud-still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.esi-vf-screen .esi-doud-clip,
+.esi-vf-screen .esi-vf-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  background: #111;
+}
+
+.esi-preview[data-esi-theme="dark"] .esi-landing__film--verse .esi-vf-screen {
+  color: #ffffff;
+  background: transparent;
+}
+
+.esi-vf-reel {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transform: translateX(calc(var(--vf-slide, 0) * -33.3333%));
+}
+
+.esi-vf-reel__frame {
+  position: relative;
+  flex: 0 0 33.3333%;
+  width: 33.3333%;
+  height: 100%;
+}
+
+.esi-vf-sketch {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.esi-vf-copy {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.55rem;
+  z-index: 2;
+  margin: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.esi-vf-copy p {
+  margin: 0;
+}
+
+.esi-vf-copy__tool {
+  font-family: var(--esi-font-sans), system-ui, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.esi-vf-copy__file,
+.esi-vf-copy__note {
+  font-family: var(--esi-font-sans), system-ui, sans-serif;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.esi-vf-copy:has(.esi-vf-history) {
+  left: auto;
+  right: 6%;
+  top: 14%;
+  bottom: auto;
+}
+
+.esi-vf-history {
+  margin: 0.45rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--esi-font-sans), system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.esi-vf-finale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 1.5vw, 1rem);
+  width: 100%;
+}
+
+.esi-vf-stage > .esi-vf-finale {
+  opacity: var(--vf-finale, 0);
+}
+
+.esi-vf-finale__slot {
+  width: calc(460px - var(--vf-shrink, 0) * 180px);
+  max-width: calc(44% - var(--vf-shrink, 0) * 8%);
+}
+
+.esi-vf-finale__slot .esi-vf-machine.esi-fc-stage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 11;
+  margin: 0;
+}
+
+.esi-vf-mascot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.esi-vf-mascot__img {
+  display: block;
+  width: auto;
+  height: min(24vh, 180px);
+  object-fit: contain;
+}
+
+.esi-preview[data-esi-theme="dark"] .esi-vf-mascot__img--light,
+.esi-preview[data-esi-theme="light"] .esi-vf-mascot__img--dark {
+  display: none;
+}
+
+.esi-vf-captions {
+  position: relative;
+  width: min(100%, 36rem);
+  min-height: 1.4em;
+  justify-self: center;
+}
+
+.esi-vf-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--esi-font-sans), system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--esi-text);
+}
+
+.esi-vf-caption.is-shown {
+  position: static;
+}
+
+.esi-vf-still {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: min(100%, 1040px);
+}
+
+.esi-vf-still__beat {
+  width: 100%;
+}
+
+.esi-vf-still .esi-vf-finale {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .esi-landing__film--verse .esi-vf-track {
+    height: max(300vh, calc(100svh + 180vh));
+  }
+
+  .esi-landing__film--verse.is-still .esi-vf-track {
+    height: auto;
+  }
+
+  .esi-landing__film--verse .esi-vf-sticky {
+    padding: calc(var(--esi-header-h, 4.5rem) + 0.6rem) 1.5rem 1rem;
+  }
+
+  .esi-vf-stage,
+  .esi-vf-switch .esi-vf-machine.esi-fc-stage,
+  .esi-vf-still__beat .esi-vf-machine.esi-fc-stage {
+    width: 100%;
+  }
+
+  .esi-vf-switch .esi-vf-machine.esi-fc-stage,
+  .esi-vf-still__beat .esi-vf-machine.esi-fc-stage {
+    height: min(62vh, 520px);
+  }
+
+  .esi-landing__film--verse .esi-fc-grid-desktop__monitor {
+    width: 100%;
+    max-width: none;
+  }
+
+  .esi-vf-finale__slot {
+    width: calc(46% - var(--vf-shrink, 0) * 8%);
+    max-width: none;
+  }
+
+  .esi-vf-mascot__img {
+    height: min(18vh, 120px);
+  }
+}
